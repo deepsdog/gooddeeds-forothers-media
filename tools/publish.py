@@ -34,6 +34,9 @@ def main():
     if "--dry-run" in sys.argv:
         print("dry run ok:", url, len(caption), "chars"); return
     uid = CFG["ig_user_id"]
+    if not uid.isdigit():
+        me = call("GET", "/me", {"fields": "user_id,username"})
+        print("account:", me.get("username")); uid = str(me["user_id"])
     c = call("POST", f"/{uid}/media", {"image_url": url, "caption": caption})
     cid = c["id"]
     for _ in range(20):
