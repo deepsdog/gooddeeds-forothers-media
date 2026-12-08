@@ -1,0 +1,12 @@
+Setup check failed on 2026-12-08 (step 1, before any post was published).
+
+1. IG_ACCESS_TOKEN env var: not set in this session.
+2. GET https://graph.instagram.com/v23.0/me -> blocked by the session's network proxy:
+   "CONNECT tunnel failed, response 403". graph.instagram.com is not reachable from the
+   environment this run used, so the injected network-secret token could not be used either.
+
+Likely cause: the scheduled run did not start in the "gooddeeds-forothers-media" cloud
+environment (the one that allows graph.instagram.com and holds the token secret), or that
+environment's allowlist/secret is not set yet.
+
+Nothing was published. config.json ig_user_id is still SET_ME. posts/log.json unchanged.
