@@ -1,6 +1,6 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
 Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run]
-The image must already be pushed to main (Meta fetches it from raw.githubusercontent.com).
+The image must be committed and that commit pushed (any branch) (Meta fetches it from raw.githubusercontent.com).
 Auth: the access token is injected by the environment as an Authorization header for
 graph.instagram.com (network secret). IG_ACCESS_TOKEN env var is used only as a fallback.
 IG_USER_ID comes from config.json.
@@ -10,7 +10,9 @@ import json, os, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json")))
 API = f"https://graph.instagram.com/{CFG['api_version']}"
-RAW = "https://raw.githubusercontent.com/deepsdog/gooddeeds-forothers-media/main/"
+import subprocess
+SHA = subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()
+RAW = f"https://raw.githubusercontent.com/deepsdog/gooddeeds-forothers-media/{SHA}/"
 
 def call(method, path, params=None):
     data = urllib.parse.urlencode(params or {}).encode() if method == "POST" else None
