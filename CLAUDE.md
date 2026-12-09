@@ -4,16 +4,47 @@ Kumpaw Instagram runs: follow kumpaw/RUNBOOK.md instead of this file.
 Qode Instagram runs: follow qode/RUNBOOK.md instead of this file.
 
 Public storage for Instagram post images of @gooddeeds_forothers, plus the tools that publish them.
-Owner: Pak D (writes Indonesian). Two posts per day, ~06:45 and ~18:45 WIB.
+Owner: Pak D (writes Indonesian). Since 2026-12-10 (Pak D): 3 posts per day at ~08:00, ~13:00 and ~18:00 WIB
+that together form one panorama row in the profile grid.
 
 ## Environment
-Needs the IG_ACCESS_TOKEN env var and network access to graph.instagram.com (IGAA token) or graph.facebook.com (EAA token from Meta Unified login). IG user id is in config.json. If either is missing, report it and stop.
+Needs the IG_ACCESS_TOKEN env var and network access to graph.instagram.com (IGAA token) or graph.facebook.com
+(EAA token from Meta Unified login). IG user id is in config.json. If either is missing, report it and stop.
 
-## Each scheduled run
-1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media (host as above)?fields=caption,timestamp&limit=60 (Authorization: Bearer $IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
-2. Morning slot: "Tantangan kebaikan" (a small, concrete, safe good deed for today) or "Tahukah kamu?" (a real, verifiable finding on kindness/generosity, cite author + year; never invent studies or statistics). Evening slot: "Renungan" (short original reflection) or a gentle question to the audience. Rotate themes: sunrise, sage, ocean, rose.
-3. Write a spec JSON and render: python3 tools/make_card.py spec.json posts/YYYY-MM-DD-am|pm.jpg (it exits on text overflow; shorten and retry). Look at the image before posting.
-4. Caption in Indonesian with light English accents, 60-150 words, 1-3 emoji, ending with a question or call to action, then 5-7 hashtags (always #gooddeeds and #kebaikankecil). Save as posts/YYYY-MM-DD-am|pm.txt.
-5. Rules: no politics, religion-specific preaching, fundraising requests, health/medical claims, real people's private stories, or invented "true stories". Nothing that could shame anyone.
-6. Commit image + caption and push (main if allowed, otherwise your branch); then python3 tools/publish.py <jpg> <txt> from that commit. Report the permalink.
+## Panorama day (how the 3 slots work)
+The grid shows newest first, left to right, 3 per row. So the tiles go up right tile first:
+morning slot publishes <prefix>-3.jpg (right), midday slot -2 (middle), evening slot -1 (left).
+Slot = Jakarta time (Asia/Jakarta): before 11:00 morning, 11:00-15:59 midday, from 16:00 evening.
+State file: posts/panorama/YYYY-MM-DD-state.json, {"published": {"3": permalink, ...}, "mode": "panorama"|"align"}.
+
+Morning run:
+1. GET /<ig_user_id>?fields=media_count. If media_count % 3 != 0 the grid is misaligned: set mode "align",
+   publish ONE standalone single card (old style, steps under "Single card"), and stop. Do not start a panorama.
+2. Else (mode "panorama"): write today's whole panorama now: a spec for tools/make_panorama.py
+   {"theme","footer","tiles":[{"kicker","headline","body"} x3]} telling one idea left to right
+   (tile 1 hook, tile 2 why/explanation, tile 3 the concrete action). Render:
+   python3 tools/make_panorama.py spec.json posts/panorama/YYYY-MM-DD and LOOK at the -preview.jpg.
+   Write 3 captions posts/panorama/YYYY-MM-DD-1.txt, -2.txt, -3.txt (rules under "Captions"); each must stand
+   alone in the feed and say the full panorama is on the profile. Save the spec as YYYY-MM-DD-spec.json.
+   Commit + push to main, then publish -3 and record it in the state file; commit + push again.
+Midday run: read the state file. mode "panorama": publish -2 (only if -3 is published). mode "align" (or no
+   state file): check media_count; if % 3 != 0 publish one standalone single card, else publish nothing.
+Evening run: mode "panorama": publish -1 (only if -2 is published). mode "align"/no state: same as midday.
+Never publish tiles out of order (3, then 2, then 1). If a tile failed earlier, the next run publishes the missing
+tile first, still in order. Before publishing anything, check the recent media list: if the same file/caption is
+already live, do not publish it again. Always git pull main first; commit + push before each publish
+(publish.py uses the commit's raw URL).
+
+## Content (all runs)
+1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
+   (Authorization: Bearer $IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
+2. Ideas: "Tantangan kebaikan" (a small, concrete, safe good deed), "Tahukah kamu?" (a real, verifiable finding on
+   kindness/generosity, cite author + year; never invent studies or statistics), "Renungan" (short original
+   reflection). Rotate themes: sunrise, sage, ocean, rose (never the same as the previous panorama).
+3. Single card (align mode only): python3 tools/make_card.py spec.json posts/YYYY-MM-DD-<slot>.jpg, caption .txt.
+4. Captions: Indonesian with light English accents, 60-150 words, 1-3 emoji, ending with a question or call to
+   action, then 5-7 hashtags (always #gooddeeds and #kebaikankecil).
+5. Rules: no politics, religion-specific preaching, fundraising requests, health/medical claims, real people's
+   private stories, or invented "true stories". Nothing that could shame anyone.
+6. Publish: python3 tools/publish.py <jpg> <txt> (no --account). Report the permalink in Indonesian.
 7. If publishing fails (token expired = OAuthException code 190), do not retry in a loop; report the error.
