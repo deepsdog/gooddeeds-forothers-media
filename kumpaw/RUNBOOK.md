@@ -2,7 +2,7 @@
 
 Kumpaw is a pet app (Flutter, repo deepsdog/pet-app-alpha, web https://deepsdog.github.io/pet-app-alpha/).
 Mascots: a smiling bakpau with a pug and a British Shorthair cat squabbling over it. Owner: Pak D (Indonesian).
-Schedule: Mon, Wed, Fri ~19:30 WIB. This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
+Account: @kumpaw.app. Schedule: daily ~09:00 and ~19:00 WIB (one post per run). This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
 
 ## Environment
 Needs env var KUMPAW_IG_ACCESS_TOKEN (EAA token, host graph.facebook.com; IGAA token, host graph.instagram.com)
@@ -23,11 +23,12 @@ if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to kump
      chat between accepted friends, block and report, delete account). Check README/CHANGELOG of
      deepsdog/pet-app-alpha if unsure. Never promise roadmap features or dates; the app is a closed alpha.
    - "Tanya anabul lovers": a light question or poll-style prompt to the audience, mascot humour welcome.
+   Morning (am) favours tips and facts; evening (pm) favours questions, mascot fun and feature spotlights.
    Alternate style "cream" and "teal".
-4. Write spec JSON and render: node kumpaw/tools/make_card.js spec.json kumpaw/posts/YYYY-MM-DD.jpg
+4. Write spec JSON and render: node kumpaw/tools/make_card.js spec.json kumpaw/posts/YYYY-MM-DD-am|pm.jpg
    spec: {"style","kicker","headline" (use <br>, max 2 short lines),"body","items":[[emoji,text]] (0-4),"cta"}.
    It exits on text overflow; shorten and retry. Look at the image before posting.
-5. Caption kumpaw/posts/YYYY-MM-DD.txt: Indonesian, casual ("anabul", "kamu"), 50-130 words, 1-4 emoji,
+5. Caption kumpaw/posts/YYYY-MM-DD-am|pm.txt: Indonesian, casual ("anabul", "kamu"), 50-130 words, 1-4 emoji,
    end with a question or call to action, then 5-7 hashtags, always #Kumpaw and #anabul.
 6. Rules: no politics, religion, fundraising, medical claims, real people's private stories, invented
    testimonials or user counts, no shaming of breeds or owners, no buying or selling animals.
