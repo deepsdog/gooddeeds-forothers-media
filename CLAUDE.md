@@ -1,5 +1,7 @@
 # gooddeeds_forothers media repo
 
+Kumpaw Instagram runs: follow kumpaw/RUNBOOK.md instead of this file.
+
 Public storage for Instagram post images of @gooddeeds_forothers, plus the tools that publish them.
 Owner: Pak D (writes Indonesian). Two posts per day, ~06:45 and ~18:45 WIB.
 

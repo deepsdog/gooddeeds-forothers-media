@@ -1,5 +1,7 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
-Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run]
+Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run] [--account kumpaw]
+--account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
+(gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
 The image must be committed and that commit pushed (any branch) (Meta fetches it from raw.githubusercontent.com).
 Auth: the access token is injected by the environment as an Authorization header for
 graph.instagram.com (network secret). IG_ACCESS_TOKEN env var is used only as a fallback.
@@ -8,10 +10,14 @@ IG_USER_ID comes from config.json.
 import json, os, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CFG = json.load(open(os.path.join(ROOT, "config.json")))
+ACCOUNT = sys.argv[sys.argv.index("--account") + 1] if "--account" in sys.argv else None
+CFG = json.load(open(os.path.join(ROOT, ACCOUNT or "", "config.json")))
+TOKEN_ENV = CFG.get("token_env", "IG_ACCESS_TOKEN")
 # IGAA... tokens (Instagram Login) use graph.instagram.com; EAA... tokens (Unified/Facebook login,
 # system-user) use graph.facebook.com. Both expose /{ig_user_id}/media and /media_publish.
-_TOK = os.environ.get("IG_ACCESS_TOKEN", "")
+_TOK = os.environ.get(TOKEN_ENV, "")
+if not _TOK and "--dry-run" not in sys.argv:
+    sys.exit(f"{TOKEN_ENV} is not set in this environment")
 HOST = "graph.facebook.com" if _TOK.startswith("EAA") else "graph.instagram.com"
 API = f"https://{HOST}/{CFG['api_version']}"
 import subprocess
@@ -22,12 +28,29 @@ def call(method, path, params=None):
     data = urllib.parse.urlencode(params or {}).encode() if method == "POST" else None
     url = API + path + ("" if method == "POST" or not params else "?" + urllib.parse.urlencode(params))
     req = urllib.request.Request(url, data=data, method=method)
-    tok = os.environ.get("IG_ACCESS_TOKEN")
+    tok = _TOK
     if tok: req.add_header("Authorization", "Bearer " + tok)
     try:
         with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         sys.exit(f"HTTP {e.code} on {path}: {e.read().decode()[:500]}")
+
+def find_uid():
+    """Resolve the IG user id when config has none: IGAA tokens via /me, EAA tokens via the Pages
+    (or the business) the token can see, matched on config username when given."""
+    if HOST == "graph.instagram.com":
+        me = call("GET", "/me", {"fields": "user_id,username"})
+        print("account:", me.get("username")); return str(me["user_id"])
+    want = CFG.get("username", "").lower().lstrip("@")
+    found = []
+    pages = call("GET", "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "limit": 100})
+    for pg in pages.get("data", []):
+        ig = pg.get("instagram_business_account")
+        if ig: found.append((ig["id"], ig.get("username", "")))
+    for ig_id, name in found:
+        if not want or name.lower() == want:
+            print("account:", name, "id:", ig_id, "(add this id to config.json)"); return ig_id
+    sys.exit(f"IG account {want or '?'} not found for this token; seen: {found}")
 
 def main():
     img, cap = sys.argv[1], sys.argv[2]
@@ -39,8 +62,7 @@ def main():
         print("dry run ok:", url, len(caption), "chars"); return
     uid = CFG["ig_user_id"]
     if not uid.isdigit():
-        me = call("GET", "/me", {"fields": "user_id,username"})
-        print("account:", me.get("username")); uid = str(me["user_id"])
+        uid = find_uid()
     else:
         print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
     c = call("POST", f"/{uid}/media", {"image_url": url, "caption": caption})
