@@ -35,9 +35,9 @@ Portfolio" (2026-11-20). Use ONLY these facts. If a fact is not here, do not cla
   specific services (robotics, AI, ERP, etc.) as available.
 
 ## Qscale
-- Smart scale (Pak D: used by "salah satu bank negara terbesar di Indonesia" for gold recording).
-- The portfolio notes the bank reference needs permission confirmation before external publication.
-  Do NOT mention the bank or the client use until Pak D confirms (qode/posts/hold/). Never name the bank.
+- Smart scale used for gold recording.
+- Pak D decided (2026-12-10): post Qscale WITHOUT mentioning any bank or client. Say it is Qode's smart
+  scale used for gold recording; never say who uses it.
 
 ## Do not claim
 - Prices or plans (the 2024 deck lists plans; they may be outdated).

@@ -7,8 +7,8 @@ Read qode/FACTS.md first and use only the facts in it (no extra features, prices
 numbers). Rotate pillars, never the same one twice in a row: Qcards (digital business card, Pak D's
 "Qode Card"), Qdevices (NFC & QR card, edit anytime, lost mode), Qbio, Qsite, Qshop, Qwrty, the
 all-in-one dashboard / leads-to-sales story, Qode Solutions (pendirian perusahaan to digital systems;
-Grow, Digitize, Innovate). Qscale stays on hold (qode/posts/hold/) until Pak D confirms the bank
-reference may be published. CTA: "DM kami". General tech tips only rarely, and tied to Qode.
+Grow, Digitize, Innovate). Qscale may be posted (Pak D, 2026-12-10) but WITHOUT mentioning
+any bank or client user. CTA: "DM kami". General tech tips only rarely, and tied to Qode.
 Reels: publish with --no-feed (Reels tab only, Pak D's choice).
 
 ## Environment
@@ -19,7 +19,7 @@ if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to qode
 ## Each scheduled run
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer $QODE_IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
-2. Opening queue first: for qode/posts/opening/post-01 ... post-04 in order, if the first line of its .txt
+2. Opening queue first: for qode/posts/opening/post-01 ... post-05 in order, if the first line of its .txt
    does not appear in any recent caption, publish that one (steps 6-7 with its files) and stop.
 3. Otherwise make one new post. Formats:
    - Morning (am): a product/service post from the pillars above (benefit-led, concrete use case).
