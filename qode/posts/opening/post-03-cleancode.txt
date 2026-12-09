@@ -1,9 +1,0 @@
-Mesin tidak peduli nama variabelmu "x", "data2", atau "totalTagihanBulanIni". Manusia peduli. 💡
-
-Kode dibaca jauh lebih sering daripada ditulis. Yang membacanya rekan setim, tim yang mewarisi proyek, dan kamu sendiri enam bulan lagi. Nama yang jelas, fungsi yang pendek, dan komentar yang menjelaskan "kenapa" (bukan "apa") adalah cara sederhana untuk menghargai waktu mereka.
-
-Clean code bukan soal estetika. Ini soal empati.
-
-Setuju atau tidak? What's your take?
-
-#qode #cleancode #developerlife #softwareengineering #codinglife #techindonesia

@@ -1,9 +1,0 @@
-Istilah "bug" sudah dipakai insinyur sejak abad ke-19, tapi pada 9 September 1947 ada bug yang benar-benar serangga. 🦋
-
-Operator komputer Harvard Mark II menemukan ngengat tersangkut di salah satu relay. Ngengat itu ditempel di logbook dengan catatan "first actual case of bug being found". Grace Hopper, salah satu anggota tim, sering menceritakan kisah ini. Logbook aslinya kini menjadi koleksi Smithsonian National Museum of American History.
-
-Sumber: Smithsonian National Museum of American History, "Log Book With Computer Bug".
-
-Bug paling aneh apa yang pernah kamu temukan? 🐛
-
-#qode #tahukahkamu #techhistory #programming #developerindonesia #funfact
