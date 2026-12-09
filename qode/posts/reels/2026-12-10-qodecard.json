@@ -1,0 +1,5 @@
+{"theme":"cobalt","prompt":">","title":"Kartu nama yang bisa bercerita lebih banyak","subtitle":"Kenalan dengan Qode Card","steps":[
+{"cmd":"Qode Card","desc":"Kartu pintar berisi profil kartu namamu, plus semua informasi yang ingin kamu bagikan."},
+{"cmd":"Platform Qode","desc":"Atur dan kreasikan sendiri isinya, sesuka kamu."},
+{"cmd":"QR code","desc":"Generate QR code sendiri. Satu scan, orang langsung terhubung ke profilmu."}],
+"outro":"Satu kartu,\nsemua info.","cta":"DM @qode.official"}

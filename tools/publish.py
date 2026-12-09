@@ -1,5 +1,5 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
-Usage: python3 tools/publish.py posts/2026-12-09-am.jpg|.mp4 (mp4 = Reel) posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
+Usage: python3 tools/publish.py posts/2026-12-09-am.jpg|.mp4 (mp4 = Reel; add --no-feed to keep it out of the main feed, Reels tab only) posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
 --account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
 (gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
 The image must be committed and that commit pushed (any branch) (Meta fetches it from raw.githubusercontent.com).
@@ -67,7 +67,7 @@ def main():
         uid = find_uid()
     else:
         print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
-    params = ({"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "true"}
+    params = ({"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "false" if "--no-feed" in sys.argv else "true"}
               if reel else {"image_url": url, "caption": caption})
     c = call("POST", f"/{uid}/media", params)
     cid = c["id"]

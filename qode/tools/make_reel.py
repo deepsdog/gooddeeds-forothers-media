@@ -1,7 +1,8 @@
 """Render a 1080x1920 MP4 Reel for @qode.official: animated terminal tips.
 Usage: python3 qode/tools/make_reel.py spec.json out.mp4
 spec: {"theme": "midnight|terminal|cobalt|violet", "title": str, "subtitle": str,
-       "steps": [{"cmd": str, "desc": str}, ...] (2-4), "outro": str, "cta": str}
+       "steps": [{"cmd": str, "desc": str}, ...] (2-4), "outro": str, "cta": str,
+       "prompt": "$" (line prefix; use ">" for non-command steps)}
 Needs ffmpeg (libx264 + aac). Output: H.264 30fps + silent AAC track (Reels-compatible).
 """
 import json, os, subprocess, sys, tempfile
@@ -51,7 +52,8 @@ def main(spec_path, out):
     steps = s["steps"]
     px0, py0, px1 = 60, 520, W - 60
     for i, st in enumerate(steps):
-        cmd = "$ " + st["cmd"]
+        pr = s.get("prompt", "$") + " "
+        cmd = pr + st["cmd"]
         if d.textlength(cmd, font=cf) > px1 - px0 - 100: raise SystemExit(f"cmd too long: {cmd}")
         typing = len(cmd) * 2; hold = int(2.4 * FPS)
         for k in range(typing + hold):
@@ -65,7 +67,7 @@ def main(spec_path, out):
                 d.ellipse((px0 + 32 + j * 42, py0 + 24, px0 + 56 + j * 42, py0 + 48), fill=c)
             y = py0 + 130
             for prev in steps[:i]:
-                d.text((px0 + 50, y), "$ " + prev["cmd"], font=cf, fill=GREY); y += 90
+                d.text((px0 + 50, y), pr + prev["cmd"], font=cf, fill=GREY); y += 90
             shown = cmd[:min(len(cmd), k // 2 + 1)]
             d.text((px0 + 50, y), shown, font=cf, fill=WHITE)
             if (k // 15) % 2 == 0:
