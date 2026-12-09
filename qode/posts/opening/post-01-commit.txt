@@ -1,0 +1,9 @@
+Pernah buka riwayat git dan isinya cuma "update", "fix", "update lagi"? 😅
+
+Kebiasaan kecil yang dampaknya besar: buat commit kecil dengan pesan yang jelas. Satu commit, satu perubahan. Code review jadi lebih cepat, dan kalau ada bug, rollback cukup satu langkah tanpa ikut membatalkan pekerjaan lain.
+
+Format sederhana yang banyak dipakai tim: tipe + deskripsi singkat, misalnya "fix: validasi email kosong" atau "feat: tambah filter tanggal".
+
+Tim kamu pakai konvensi commit apa? Share di komentar 👇
+
+#qode #techtips #git #developerindonesia #programming #softwareengineering

@@ -1,0 +1,1 @@
+{"theme":"midnight","kicker":"Tech tip","headline":"Commit kecil, hidup tenang.","body":"Satu commit = satu perubahan yang jelas. Lebih mudah di-review, lebih mudah di-rollback kalau ada bug.","code":"# hindari\ngit commit -m \"update\"\n\n# lebih baik\ngit commit -m \"fix: validasi email kosong\"","footer":"save dulu, pakai nanti"}

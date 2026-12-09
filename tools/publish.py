@@ -1,5 +1,5 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
-Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run] [--account kumpaw]
+Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
 --account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
 (gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
 The image must be committed and that commit pushed (any branch) (Meta fetches it from raw.githubusercontent.com).
