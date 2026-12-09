@@ -2,19 +2,27 @@
 
 Kumpaw is a pet app (Flutter, repo deepsdog/pet-app-alpha, web https://deepsdog.github.io/pet-app-alpha/).
 Mascots: a smiling bakpau with a pug and a British Shorthair cat squabbling over it. Owner: Pak D (Indonesian).
-Account: @kumpaw.app. Schedule: daily ~09:00 and ~19:00 WIB (one post per run). This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
+Account: @kumpaw.app. Schedule: daily 08:00, 13:00 and 18:00 WIB, one panorama piece per run. This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
 
 ## Environment
 Needs env var KUMPAW_IG_ACCESS_TOKEN (EAA token, host graph.facebook.com; IGAA token, host graph.instagram.com)
 and network access to that host. If missing, report it and stop. IG user id and username are in kumpaw/config.json;
 if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to kumpaw/config.json.
 
+## Grid rule: one panorama per day
+Every day is one 3-piece panorama that fills one profile grid row: piece -1 (left), -2 (middle), -3 (right)
+of kumpaw/posts/YYYY-MM-DD-{1,2,3}.jpg/.txt. Publish order: 08:00 WIB piece 3, 13:00 piece 2, 18:00 piece 1,
+so the row reads left to right once all three are up. Never post anything else to the feed: one extra or
+missing post shifts every row. Each piece must still make sense alone (own headline and caption).
+
 ## Each scheduled run
-1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
-   (Authorization: Bearer $KUMPAW_IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
-2. Opening queue first: for kumpaw/posts/opening/post-01 ... post-06 in order, if the first line of its .txt
-   does not appear in any recent caption, publish that one (steps 5-6 with its files) and stop.
-3. Otherwise make one new post. Rotate formats:
+1. Slot by Jakarta time: before 11:00 = piece 3; 11:00-15:59 = piece 2; from 16:00 = piece 1.
+2. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
+   (Authorization: Bearer the token above). If the first line of today's piece caption is already there,
+   it was published: stop. Do not repeat an idea or headline from those captions when writing new ones.
+3. If today's files exist (prepared earlier), publish this slot's piece (step 7). Otherwise create today's
+   whole panorama first (steps 4-6), commit all six files, then publish this slot's piece.
+4. Pick three related topics (a theme for the day), one per piece. Formats:
    - "Tips anabul": a practical, general, safe care tip (grooming, play, enrichment, travel, heat, first days
      with a new pet). No dosage, diagnosis or medical claims; for health topics say "tanya dokter hewan".
    - "Tahukah kamu?": a real, verifiable fact about cats or dogs; cite source (author/org + year). Never invent.
@@ -22,16 +30,19 @@ if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to kump
      owner profile, map of nearby pets by approximate area only with species filter, friend requests,
      chat between accepted friends, block and report, delete account). Check README/CHANGELOG of
      deepsdog/pet-app-alpha if unsure. Never promise roadmap features or dates; the app is a closed alpha.
-   - "Tanya anabul lovers": a light question or poll-style prompt to the audience, mascot humour welcome.
-   Morning (am) favours tips and facts; evening (pm) favours questions, mascot fun and feature spotlights.
-   Alternate style "cream" and "teal".
-4. Write spec JSON and render: node kumpaw/tools/make_card.js spec.json kumpaw/posts/YYYY-MM-DD-am|pm.jpg
-   spec: {"style","kicker","headline" (use <br>, max 2 short lines),"body","items":[[emoji,text]] (0-4),"cta"}.
-   It exits on text overflow; shorten and retry. Look at the image before posting.
-5. Caption kumpaw/posts/YYYY-MM-DD-am|pm.txt: Indonesian, casual ("anabul", "kamu"), 50-130 words, 1-4 emoji,
-   end with a question or call to action, then 5-7 hashtags, always #Kumpaw and #anabul.
-6. Rules: no politics, religion, fundraising, medical claims, real people's private stories, invented
+   - "Tanya anabul lovers": a light question or poll-style prompt, mascot humour welcome.
+   Alternate style "cream" and "teal" day by day.
+5. Write spec JSON and render: node kumpaw/tools/make_panorama.js spec.json kumpaw/posts/YYYY-MM-DD
+   spec: {"style", "tiles": [left, middle, right]}, tile = {"kicker","headline" (<br>, max 2 short lines),
+   "body","items":[[emoji,text]] (max 3, none on the middle tile)}. The mascots sit on the middle tile, so keep
+   its text short. It exits on text overflow; shorten and retry. Look at all three images side by side.
+6. Captions YYYY-MM-DD-{1,2,3}.txt: Indonesian, casual ("anabul", "kamu"), 40-130 words, 1-4 emoji,
+   end with a question or call to action, then 5-7 hashtags, always #Kumpaw and #anabul. The evening piece
+   (-1) may invite people to view the full panorama on the profile.
+7. Rules: no politics, religion, fundraising, medical claims, real people's private stories, invented
    testimonials or user counts, no shaming of breeds or owners, no buying or selling animals.
-7. Commit image + caption and push (main if allowed, otherwise your branch); then
-   python3 tools/publish.py <jpg> <txt> --account kumpaw from that commit. Report the permalink.
-8. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
+8. Commit and push (main if allowed, otherwise your branch); then from that commit:
+   python3 tools/publish.py kumpaw/posts/YYYY-MM-DD-N.jpg kumpaw/posts/YYYY-MM-DD-N.txt --account kumpaw
+   Report the permalink.
+9. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
+   If a piece fails, the later slots still publish their own pieces; say in the report which piece is missing.
