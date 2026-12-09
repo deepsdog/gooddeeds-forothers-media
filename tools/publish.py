@@ -9,7 +9,11 @@ import json, os, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "config.json")))
-API = f"https://graph.instagram.com/{CFG['api_version']}"
+# IGAA... tokens (Instagram Login) use graph.instagram.com; EAA... tokens (Unified/Facebook login,
+# system-user) use graph.facebook.com. Both expose /{ig_user_id}/media and /media_publish.
+_TOK = os.environ.get("IG_ACCESS_TOKEN", "")
+HOST = "graph.facebook.com" if _TOK.startswith("EAA") else "graph.instagram.com"
+API = f"https://{HOST}/{CFG['api_version']}"
 import subprocess
 SHA = subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()
 RAW = f"https://raw.githubusercontent.com/deepsdog/gooddeeds-forothers-media/{SHA}/"
@@ -37,6 +41,8 @@ def main():
     if not uid.isdigit():
         me = call("GET", "/me", {"fields": "user_id,username"})
         print("account:", me.get("username")); uid = str(me["user_id"])
+    else:
+        print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
     c = call("POST", f"/{uid}/media", {"image_url": url, "caption": caption})
     cid = c["id"]
     for _ in range(20):
