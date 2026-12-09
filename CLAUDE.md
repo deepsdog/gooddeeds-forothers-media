@@ -2,6 +2,7 @@
 
 Kumpaw Instagram runs: follow kumpaw/RUNBOOK.md instead of this file.
 Qode Instagram runs: follow qode/RUNBOOK.md instead of this file.
+Kumpaw TikTok runs: follow kumpaw/TIKTOK.md instead of this file.
 
 Public storage for Instagram post images of @gooddeeds_forothers, plus the tools that publish them.
 Owner: Pak D (writes Indonesian). Since 2026-12-10 (Pak D): 3 posts per day at ~08:00, ~13:00 and ~18:00 WIB
