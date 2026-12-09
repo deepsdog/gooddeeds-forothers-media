@@ -16,7 +16,25 @@ Needs env var QODE_IG_ACCESS_TOKEN (EAA token, host graph.facebook.com; IGAA tok
 and network access to that host. If missing, report it and stop. IG user id and username are in qode/config.json;
 if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to qode/config.json.
 
-## Each scheduled run
+## Morning run (am): one Reel, Reels tab only
+Pick a pillar from qode/FACTS.md not used by the last Reel. Spec for qode/tools/make_reel.py:
+{"theme","prompt":">","title" (use \n to break, max 2 lines),"subtitle","steps":[{"cmd": short label,
+"desc": one sentence}] x3,"outro" (use \n),"cta":"DM @qode.official"}. No emoji in the spec (they don't
+render). Render to qode/posts/reels/YYYY-MM-DD-<topic>.mp4, check frames with ffmpeg, write the .txt
+caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed
+
+## Evening run (pm): one panorama = 3 feed posts
+Spec for qode/tools/make_panorama.py: {"top_right","cta":"DM kami →","tiles":[{"kicker","headline",
+"body"} x3]} telling one story left to right (e.g. a product's 3 benefits, a problem/solution/CTA, or an
+ecosystem trio). Render: python3 qode/tools/make_panorama.py spec.json qode/posts/panorama/YYYY-MM-DD-<topic>
+and LOOK at the -preview.jpg. Write 3 captions (-1.txt, -2.txt, -3.txt; each stands alone, mention that the
+full picture is on the profile). Commit + push, then publish in order 3, 2, 1 (right tile first):
+python3 tools/publish.py <prefix>-3.jpg <prefix>-3.txt --account qode (then -2, then -1). If any of the
+three fails, stop and report which ones went out.
+If the opening queue still has unposted items, the evening run may instead publish them, but only 3 at a
+time (and only if at least 3 remain); otherwise skip the opening queue.
+
+## Each scheduled run (general rules)
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer $QODE_IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
 2. Opening queue first: for qode/posts/opening/post-01 ... post-05 in order, if the first line of its .txt
