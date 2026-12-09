@@ -1,5 +1,5 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
-Usage: python3 tools/publish.py posts/2026-12-09-am.jpg posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
+Usage: python3 tools/publish.py posts/2026-12-09-am.jpg|.mp4 (mp4 = Reel) posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
 --account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
 (gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
 The image must be committed and that commit pushed (any branch) (Meta fetches it from raw.githubusercontent.com).
@@ -56,8 +56,10 @@ def main():
     img, cap = sys.argv[1], sys.argv[2]
     caption = open(cap, encoding="utf-8").read().strip()
     url = RAW + img
+    reel = img.lower().endswith(".mp4")
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
-        assert r.status == 200 and "image/jpeg" in r.headers.get("Content-Type", ""), "image not public as JPEG"
+        assert r.status == 200, "media not public"
+        if not reel: assert "image/jpeg" in r.headers.get("Content-Type", ""), "image not public as JPEG"
     if "--dry-run" in sys.argv:
         print("dry run ok:", url, len(caption), "chars"); return
     uid = CFG["ig_user_id"]
@@ -65,9 +67,11 @@ def main():
         uid = find_uid()
     else:
         print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
-    c = call("POST", f"/{uid}/media", {"image_url": url, "caption": caption})
+    params = ({"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "true"}
+              if reel else {"image_url": url, "caption": caption})
+    c = call("POST", f"/{uid}/media", params)
     cid = c["id"]
-    for _ in range(20):
+    for _ in range(60 if reel else 20):
         st = call("GET", f"/{cid}", {"fields": "status_code"}).get("status_code")
         if st == "FINISHED": break
         if st in ("ERROR", "EXPIRED"): sys.exit(f"container {cid} status {st}")

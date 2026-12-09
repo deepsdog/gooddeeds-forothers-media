@@ -1,0 +1,5 @@
+{"theme":"midnight","title":"3 perintah git penyelamat hari","subtitle":"Simpan dulu sebelum kamu panik","steps":[
+{"cmd":"git stash","desc":"Simpan perubahan yang belum selesai, lalu ambil lagi dengan git stash pop."},
+{"cmd":"git commit --amend","desc":"Perbaiki pesan atau isi commit terakhir. Pakai hanya sebelum di-push."},
+{"cmd":"git reflog","desc":"Lihat jejak HEAD untuk menemukan commit yang kelihatannya hilang."}],
+"outro":"Save untuk nanti.","cta":"follow @qode.official"}

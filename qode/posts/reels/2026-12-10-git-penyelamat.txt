@@ -1,0 +1,12 @@
+Pernah panik karena kerjaan "hilang" di git? Tenang, biasanya belum hilang. 😌
+
+3 perintah yang layak kamu hafal:
+1. git stash: simpan perubahan yang belum selesai, lalu kembalikan dengan git stash pop.
+2. git commit --amend: perbaiki pesan atau isi commit terakhir. Gunakan hanya sebelum di-push, supaya riwayat tim tidak berantakan.
+3. git reflog: lihat jejak HEAD untuk menemukan commit yang kelihatannya hilang setelah reset atau rebase.
+
+Save Reel ini untuk nanti, dan share ke teman satu tim yang paling sering bilang "kok kodenya hilang ya?" 👇
+
+Perintah git favoritmu apa?
+
+#qode #git #techtips #developerindonesia #programming #reelsdeveloper
