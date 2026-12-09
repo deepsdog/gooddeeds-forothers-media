@@ -3,18 +3,13 @@
 Qode is a developer and technology solutions company. Account: @qode.official. Owner: Pak D (Indonesian).
 
 ## Content direction (Pak D, 2026-12-10): posts are about Qode's own products and services
-Facts you may use (from Pak D; do not add features, prices, client names, numbers or links beyond these):
-- Qode Card: a smart card holding your business-card profile plus any information you want to share.
-  Through the Qode platform you create and arrange its content freely to share information.
-  Also via a QR code you generate yourself on the Qode platform.
-- Qode Solutions: all-around services to optimise companies, from company establishment (pendirian
-  perusahaan) to building digital systems that enhance the business.
-- Qscale: Qode's smart scale, used by one of the largest state-owned banks in Indonesia for gold recording.
-  Never name the bank; always say "salah satu bank negara terbesar di Indonesia".
-Rotate the pillars: Qode Card, QR code on the Qode platform, Qode Solutions (pendirian / sistem digital),
-Qscale, and use-case posts (e.g. who benefits from Qode Card at events, how a digital system helps an
-SME) that tie back to a Qode offering. CTA: "DM kami". General tech tips only rarely, and tied to Qode.
-Schedule: daily ~09:00 and ~19:00 WIB (one post per run). This guide replaces the root CLAUDE.md for qode runs.
+Read qode/FACTS.md first and use only the facts in it (no extra features, prices, client names, rankings,
+numbers). Rotate pillars, never the same one twice in a row: Qcards (digital business card, Pak D's
+"Qode Card"), Qdevices (NFC & QR card, edit anytime, lost mode), Qbio, Qsite, Qshop, Qwrty, the
+all-in-one dashboard / leads-to-sales story, Qode Solutions (pendirian perusahaan to digital systems;
+Grow, Digitize, Innovate). Qscale stays on hold (qode/posts/hold/) until Pak D confirms the bank
+reference may be published. CTA: "DM kami". General tech tips only rarely, and tied to Qode.
+Reels: publish with --no-feed (Reels tab only, Pak D's choice).
 
 ## Environment
 Needs env var QODE_IG_ACCESS_TOKEN (EAA token, host graph.facebook.com; IGAA token, host graph.instagram.com)
@@ -24,7 +19,7 @@ if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to qode
 ## Each scheduled run
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer $QODE_IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
-2. Opening queue first: for qode/posts/opening/post-01 ... post-05 in order, if the first line of its .txt
+2. Opening queue first: for qode/posts/opening/post-01 ... post-04 in order, if the first line of its .txt
    does not appear in any recent caption, publish that one (steps 6-7 with its files) and stop.
 3. Otherwise make one new post. Formats:
    - Morning (am): a product/service post from the pillars above (benefit-led, concrete use case).
