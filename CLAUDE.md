@@ -58,7 +58,19 @@ already live, do not publish it again. Always git pull main first; commit + push
 ## Content (all runs)
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer $IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
-2. Ideas: "Tantangan kebaikan" (a small, concrete, safe good deed), "Tahukah kamu?" (a real, verifiable finding on
+2. CONTENT DIRECTION (Pak D, 2026-12-10, applies from the 12:55 run on 2026-12-10): the main theme is now
+   kindness as reputation: helping others builds trust. Talk about merit systems, trust systems, honor systems,
+   an "honor badge", and how good deeds convert into being seen as trustworthy (reputation as earned, slowly,
+   by consistent small acts). Every post should carry this angle. Formats to rotate:
+   - "Tantangan kebaikan": a small, concrete deed framed as earning trust (e.g. keep a small promise today).
+   - "Tahukah kamu?": a real, verifiable finding on reciprocity, reputation or trust (e.g. indirect reciprocity,
+     Nowak & Sigmund 1998/2005; image scoring; reputation in online marketplaces). Cite author + year; never
+     invent studies, statistics or real platforms' rules.
+   - "Renungan": reflections on honor, integrity, being reliable when nobody is watching.
+   Keep it sincere: kindness is not a transaction; reputation is a by-product, not the goal. No financial,
+   credit-score or crypto/token promises, no real company's rating system presented as endorsement.
+   Older ideas ("Tantangan kebaikan" / "Tahukah kamu?" / "Renungan" on general kindness) only as the trust angle.
+   Background notes: "Tantangan kebaikan" (a small, concrete, safe good deed), "Tahukah kamu?" (a real, verifiable finding on
    kindness/generosity, cite author + year; never invent studies or statistics), "Renungan" (short original
    reflection). Rotate themes: sunrise, sage, ocean, rose (never the same as the previous panorama).
 3. Single card (align mode only): python3 tools/make_card.py spec.json posts/YYYY-MM-DD-<slot>.jpg, caption .txt.
