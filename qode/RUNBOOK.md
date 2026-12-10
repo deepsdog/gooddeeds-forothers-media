@@ -16,6 +16,19 @@ Needs env var QODE_IG_ACCESS_TOKEN (EAA token, host graph.facebook.com; IGAA tok
 and network access to that host. If missing, report it and stop. IG user id and username are in qode/config.json;
 if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to qode/config.json.
 
+## Scheduled material from Pak D (check FIRST in every run)
+Pak D sometimes supplies his own photos/videos (e.g. QODE x iBox Ignite Summit 2026, Drive folder
+"Highlight Video QODE X IBOX"). Prepared posts live in qode/posts/scheduled/YYYY-MM-DD/ (Jakarta date):
+- reel.mp4 + reel.txt (+ reel-yt.txt): the MORNING run publishes this instead of rendering a new Reel
+  (still only if reels_today is empty): python3 tools/publish.py qode/posts/scheduled/<date>/reel.mp4
+  qode/posts/scheduled/<date>/reel.txt --account qode --no-feed. YouTube Short: use reel-yt.txt as is.
+- panorama-1/2/3.jpg + .txt: the EVENING run publishes these instead of rendering a new panorama, in order
+  3, 2, 1, then Threads/LinkedIn as usual with these tiles. Photo panoramas are made with
+  qode/tools/make_photo_panorama.py (spec saved as panorama-spec.json).
+Before publishing, check the recent captions: if the same caption is already live, do not publish it again.
+These posts may name iBox and the event (Pak D's material), but never claim Qode is an Apple partner, never
+name people from the video, and never claim more than FACTS.md says about Qcard/Qdevices.
+
 ## Morning run (am): one Reel, Reels tab only
 Every day, exactly one Reel (Pak D 2026-12-10: never skipped, never doubled). First run
 python3 tools/ig_status.py --account qode: if reels_today is not empty, today's Reel is already live: publish

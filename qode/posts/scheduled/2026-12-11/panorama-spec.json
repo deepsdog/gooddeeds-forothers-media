@@ -1,0 +1,29 @@
+{
+ "top_right": "iBox Ignite Summit 2026",
+ "cta": "DM kami →",
+ "tiles": [
+  {
+   "image": "qode/posts/scheduled/2026-12-11/src/still-10.3.jpg",
+   "focus_x": 0.55,
+   "kicker": "Qode x iBox",
+   "headline": "Kami hadir di iBox Ignite Summit 2026",
+   "body": "Acara tahunan iBox untuk para pelaku enterprise."
+  },
+  {
+   "image": "qode/posts/scheduled/2026-12-11/src/still-22.jpg",
+   "focus_x": 0.5,
+   "kicker": "Souvenir digital",
+   "headline": "Qcard jadi souvenir peserta",
+   "body": "Kartu NFC dan QR yang membawa profil bisnis Anda.",
+   "focus_y": 0.95,
+   "zoom": 1.45
+  },
+  {
+   "image": "qode/posts/scheduled/2026-12-11/src/still-25.5.jpg",
+   "focus_x": 0.45,
+   "kicker": "Tap. Terhubung.",
+   "headline": "Satu tap, langsung berbagi kontak",
+   "body": "Isi kartu bisa diubah kapan saja dari dashboard Qode."
+  }
+ ]
+}
