@@ -23,6 +23,15 @@ Pick a pillar from qode/FACTS.md not used by the last Reel. Spec for qode/tools/
 render). Render to qode/posts/reels/YYYY-MM-DD-<topic>.mp4, check frames with ffmpeg, write the .txt
 caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed
 
+## YouTube Shorts (morning run, after the Reel is published)
+The same Reel goes to the Qode YouTube channel as a Short. Write qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt:
+first line "TITLE: <hook, max 90 chars>", then the Reel caption adapted for YouTube ("DM kami" becomes
+"DM @qode.official di Instagram"), then its hashtags. Then:
+python3 tools/yt_upload.py qode/posts/reels/YYYY-MM-DD-<topic>.mp4 qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt --account qode
+Commit + push the -yt.txt and qode/youtube-uploads.json; report the Shorts link. "YOUTUBE SKIPPED" = not set
+up yet: just mention it. A YouTube error never blocks Instagram; no retry loops (invalid_grant = token
+revoked, quotaExceeded = try next day). The evening panorama is not uploaded to YouTube.
+
 ## Evening run (pm): one panorama = 3 feed posts
 Spec for qode/tools/make_panorama.py: {"top_right","cta":"DM kami →","tiles":[{"kicker","headline",
 "body"} x3]} telling one story left to right (e.g. a product's 3 benefits, a problem/solution/CTA, or an

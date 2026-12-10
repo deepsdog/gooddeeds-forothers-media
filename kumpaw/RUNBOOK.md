@@ -15,6 +15,17 @@ of kumpaw/posts/YYYY-MM-DD-{1,2,3}.jpg/.txt. Publish order: 08:00 WIB piece 3, 1
 so the row reads left to right once all three are up. Never post anything else to the feed: one extra or
 missing post shifts every row. Each piece must still make sense alone (own headline and caption).
 
+## YouTube Shorts (18:00 run only, after piece 1 is published)
+1. python3 tools/make_short.py kumpaw/posts/YYYY-MM-DD kumpaw/posts/YYYY-MM-DD-short.mp4 --handle @kumpaw.app
+   (needs all 3 pieces; do not commit the mp4). Check 2 frames with ffmpeg.
+2. Write kumpaw/posts/YYYY-MM-DD-yt.txt: first line "TITLE: <hook, max 90 chars>", then a 40-120 word
+   description of the day's theme (casual, "anabul"; no "lihat profil/grid" wording; may invite people to
+   follow @kumpaw.app on Instagram and try the web app link), then the day's hashtags.
+3. python3 tools/yt_upload.py kumpaw/posts/YYYY-MM-DD-short.mp4 kumpaw/posts/YYYY-MM-DD-yt.txt --account kumpaw
+   Then commit + push the -yt.txt and kumpaw/youtube-uploads.json. Report the Shorts link.
+4. "YOUTUBE SKIPPED" = not set up yet: just mention it. A YouTube error never blocks Instagram; no retry
+   loops (invalid_grant = token revoked, quotaExceeded = try next day).
+
 ## Each scheduled run
 1. Slot by Jakarta time: before 11:00 = piece 3; 11:00-15:59 = piece 2; from 16:00 = piece 1.
 2. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60

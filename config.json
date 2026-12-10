@@ -1,1 +1,1 @@
-{"ig_user_id": "17841480357472261", "api_version": "v23.0", "timezone": "Asia/Jakarta", "threads_token_env": "GOODDEEDS_THREADS_TOKEN"}
+{"ig_user_id": "17841480357472261", "api_version": "v23.0", "timezone": "Asia/Jakarta", "youtube": {"refresh_env": "YT_REFRESH_TOKEN_GOODDEEDS", "category": "22", "privacy": "public"}, "threads_token_env": "GOODDEEDS_THREADS_TOKEN"}
