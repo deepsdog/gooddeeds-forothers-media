@@ -80,7 +80,7 @@ ${big ? '' : `<div class="num">${i + 1}/${scenes.length - 1}</div>`}
   const fps = 30, xf = 0.4;
   const durs = scenes.map((x) => Number(x.seconds) || 3.5);
   const args = ['-y', '-loglevel', 'error'];
-  pngs.forEach((f, i) => args.push('-loop', '1', '-t', String(durs[i]), '-i', f));
+  pngs.forEach((f, i) => args.push('-framerate', String(fps), '-loop', '1', '-t', String(durs[i]), '-i', f));
   const total = durs.reduce((a, d) => a + d, 0) - xf * (durs.length - 1);
   args.push('-f', 'lavfi', '-t', total.toFixed(2), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
   const fl = [];
