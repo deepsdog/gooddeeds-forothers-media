@@ -13,7 +13,8 @@ if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to kump
 Every day is one 3-piece panorama that fills one profile grid row: piece -1 (left), -2 (middle), -3 (right)
 of kumpaw/posts/YYYY-MM-DD-{1,2,3}.jpg/.txt. Publish order: 08:00 WIB piece 3, 13:00 piece 2, 18:00 piece 1,
 so the row reads left to right once all three are up. Never post anything else to the feed: one extra or
-missing post shifts every row. Each piece must still make sense alone (own headline and caption).
+missing post shifts every row. (The daily Reel below is fine: it is published with --no-feed and stays
+out of the grid.) Each piece must still make sense alone (own headline and caption).
 
 ## YouTube Shorts (18:00 run only, after piece 1 is published)
 1. python3 tools/make_short.py kumpaw/posts/YYYY-MM-DD kumpaw/posts/YYYY-MM-DD-short.mp4 --handle @kumpaw.app
@@ -66,3 +67,17 @@ Every scheduled run ends with one reply to Pak D in Indonesian in its thread, ev
   this run actually posted there), which panorama piece (kanan/tengah/kiri), headline, time in WIB, and the
   permalink as a clickable link;
 - if nothing was published or a step failed: what happened and what (if anything) Pak D needs to do.
+
+## Daily Reel (~20:00 WIB, Pak D 2026-12-10; separate scheduled run, Reels tab only)
+One Instagram Reel per day on @kumpaw.app, published with --no-feed so it never enters the grid.
+1. git pull main. python3 tools/ig_status.py --account kumpaw: if reels_today is not empty, a Reel already
+   went out today: publish nothing, report that Reel's link. Never two Reels on one Jakarta date.
+2. Video: the day's vertical video kumpaw/tiktok/YYYY-MM-DD.mp4 (the same video serves TikTok). If it does
+   not exist, create it exactly as kumpaw/TIKTOK.md steps 2-3 say (spec, render, LOOK at the scenes, TikTok
+   caption .txt). Its topic should differ from today's panorama topic where possible.
+3. Instagram caption kumpaw/reels/YYYY-MM-DD.txt: rules of step 6 above (40-130 words, casual, 1-4 emoji,
+   question or CTA, 5-7 hashtags incl. #Kumpaw and #anabul; no #fyp; no "lihat panorama" wording).
+4. Commit + push to main, then:
+   python3 tools/publish.py kumpaw/tiktok/YYYY-MM-DD.mp4 kumpaw/reels/YYYY-MM-DD.txt --account kumpaw --no-feed
+5. Report (section above): Instagram @kumpaw.app, "Reel", topic, WIB time, link. OAuthException 190: report
+   once, no retry loop. Do not post to TikTok, Threads or YouTube in this run.

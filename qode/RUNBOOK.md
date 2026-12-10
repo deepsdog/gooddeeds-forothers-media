@@ -17,6 +17,9 @@ and network access to that host. If missing, report it and stop. IG user id and 
 if ig_user_id is SET_ME, publish.py looks it up and prints it: commit it to qode/config.json.
 
 ## Morning run (am): one Reel, Reels tab only
+Every day, exactly one Reel (Pak D 2026-12-10: never skipped, never doubled). First run
+python3 tools/ig_status.py --account qode: if reels_today is not empty, today's Reel is already live: publish
+nothing and report that link. Otherwise always publish one, even if a panorama went out in the last hours.
 Pick a pillar from qode/FACTS.md not used by the last Reel. Spec for qode/tools/make_reel.py:
 {"theme","prompt":">","title" (use \n to break, max 2 lines),"subtitle","steps":[{"cmd": short label,
 "desc": one sentence}] x3,"outro" (use \n),"cta":"DM @qode.official"}. No emoji in the spec (they don't
