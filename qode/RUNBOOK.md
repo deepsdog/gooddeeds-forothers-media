@@ -49,3 +49,8 @@ time (and only if at least 3 remain); otherwise skip the opening queue.
 7. Commit and push to main before publishing (Meta fetches media from the commit's raw URL).
    Report every permalink in Indonesian.
 8. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
+
+## LinkedIn (evening run only, after the Instagram panorama)
+Follow qode/LINKEDIN.md: one LinkedIn post with today's 3 panorama tiles and a professional caption.
+If QODE_LINKEDIN_TOKEN is missing, skip LinkedIn silently (mention it in one line of the report).
+A LinkedIn failure never blocks or undoes the Instagram part.
