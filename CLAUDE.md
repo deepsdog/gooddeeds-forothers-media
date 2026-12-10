@@ -4,9 +4,9 @@ Kumpaw Instagram runs: follow kumpaw/RUNBOOK.md instead of this file.
 Qode Instagram runs: follow qode/RUNBOOK.md instead of this file.
 Kumpaw TikTok runs: follow kumpaw/TIKTOK.md instead of this file.
 
-## Reporting (Pak D, 2026-12-10; applies to EVERY account in this repo: gooddeeds, kumpaw, qode)
+## Reporting (Pak D, 2026-12-10; applies to EVERY account in this repo: gooddeeds, kumpaw, qode, any platform)
 Every scheduled run ends with one reply in its thread, in Indonesian, listing each item it published:
-platform (Instagram/Threads/YouTube), account (@...), what went out (e.g. "panorama kanan 3/3", "post tunggal",
+platform (Instagram/Threads/YouTube/TikTok), account (@...), what went out (e.g. "panorama kanan 3/3", "post tunggal",
 "Reel"), the Jakarta time, and the direct link (permalink) for each one. If nothing was published, say so and why.
 If something failed, give the exact error (never a token). Never end a run without this report.
 
