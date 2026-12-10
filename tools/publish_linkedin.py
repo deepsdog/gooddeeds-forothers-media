@@ -32,7 +32,9 @@ CFG = json.load(open(CFG_PATH))
 TOKEN = os.environ.get(CFG.get("token_env", "LINKEDIN_ACCESS_TOKEN"), "")
 if not TOKEN and not DRY:
     sys.exit(f"{CFG.get('token_env')} is not set in this environment")
-VERSION = [CFG.get("api_version", "202511")]
+# LinkedIn only keeps ~12 monthly versions active, so a fixed old version goes stale: start at the
+# current month (or the config value if newer) and step back on NONEXISTENT_VERSION.
+VERSION = [max(CFG.get("api_version", "000000"), date.today().strftime("%Y%m"))]
 
 
 def _prev_month(v):
