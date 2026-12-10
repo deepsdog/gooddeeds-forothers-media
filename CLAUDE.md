@@ -25,7 +25,8 @@ Slot = Jakarta time (Asia/Jakarta): before 11:00 morning, 11:00-15:59 midday, fr
 State file: posts/panorama/YYYY-MM-DD-state.json, {"published": {"3": permalink, ...}, "mode": "panorama"|"align"}.
 
 Morning run:
-1. GET /<ig_user_id>?fields=media_count. If media_count % 3 != 0 the grid is misaligned: set mode "align",
+1. python3 tools/ig_status.py and read feed_count (grid posts only; never use media_count, which also
+   counts the daily no-feed Reels). If feed_count % 3 != 0 the grid is misaligned: set mode "align",
    publish ONE standalone single card (old style, steps under "Single card"), and stop. Do not start a panorama.
 2. Else (mode "panorama"): write today's whole panorama now: a spec for tools/make_panorama.py
    {"theme","footer","tiles":[{"kicker","headline","body"} x3]} telling one idea left to right
@@ -35,7 +36,7 @@ Morning run:
    alone in the feed and say the full panorama is on the profile. Save the spec as YYYY-MM-DD-spec.json.
    Commit + push to main, then publish -3 and record it in the state file; commit + push again.
 Midday run: read the state file. mode "panorama": publish -2 (only if -3 is published). mode "align" (or no
-   state file): check media_count; if % 3 != 0 publish one standalone single card, else publish nothing.
+   state file): check feed_count (tools/ig_status.py); if % 3 != 0 publish one standalone single card, else publish nothing.
 Evening run: mode "panorama": publish -1 (only if -2 is published). mode "align"/no state: same as midday.
 Threads: after the evening run's Instagram part, follow THREADS.md (carousel of today's 3 tiles; skips itself
    if GOODDEEDS_THREADS_TOKEN is not set).
@@ -54,6 +55,24 @@ already live, do not publish it again. Always git pull main first; commit + push
    Then commit + push the -yt.txt and youtube-uploads.json. Report the Shorts link.
 4. "YOUTUBE SKIPPED" = not set up yet: just mention it. Any YouTube error must not block or undo Instagram;
    no retry loops (invalid_grant = token revoked, quotaExceeded = try next day).
+
+## Daily Reel (~20:00 WIB, Pak D 2026-12-10; separate scheduled run, Reels tab only)
+One Instagram Reel per day, published with --no-feed so it never enters the grid (the panorama rows stay intact).
+1. git pull main. python3 tools/ig_status.py: if reels_today is not empty, a Reel already went out today:
+   publish nothing, report that Reel's link. Never publish a second Reel on the same Jakarta date.
+2. If posts/reels/YYYY-MM-DD-*.mp4 + .txt for today exist, use them. Otherwise write a spec for
+   tools/make_reel.py: {"theme","handle":"@gooddeeds_forothers","scenes":[{"kicker","headline","body",
+   "seconds"}] x3-5,"outro"} (16-25 s; scene 1 = hook, last scene = the concrete action; no emoji, the
+   font has none). Same CONTENT DIRECTION as below (kindness as reputation/trust), and pick an idea or
+   finding that is NOT today's panorama/card topic and not in the recent captions. A "Tahukah kamu?" Reel
+   names author + year on screen. Theme: not the same as the previous Reel.
+   Render: python3 tools/make_reel.py posts/reels/YYYY-MM-DD-<topic>.json posts/reels/YYYY-MM-DD-<topic>.mp4
+   (exits on text overflow: shorten). LOOK at the -scenes/*.png. Caption .txt per "Captions" below
+   (no "lihat profil/panorama" wording).
+3. Commit the json, mp4 and txt (not the -scenes folder) + push to main, then:
+   python3 tools/publish.py posts/reels/YYYY-MM-DD-<topic>.mp4 posts/reels/YYYY-MM-DD-<topic>.txt --no-feed
+4. Report per "Reporting" (platform Instagram, @gooddeeds_forothers, "Reel", WIB time, link).
+   Token errors (OAuthException 190): report once, no retry loop. No YouTube/Threads for the Reel.
 
 ## Content (all runs)
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
