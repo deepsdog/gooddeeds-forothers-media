@@ -40,6 +40,8 @@ and LOOK at the -preview.jpg. Write 3 captions (-1.txt, -2.txt, -3.txt; each sta
 full picture is on the profile). Commit + push, then publish in order 3, 2, 1 (right tile first):
 python3 tools/publish.py <prefix>-3.jpg <prefix>-3.txt --account qode (then -2, then -1). If any of the
 three fails, stop and report which ones went out.
+Then Threads: follow THREADS.md in the repo root with --account qode (carousel of the 3 tiles; skips itself if
+QODE_THREADS_TOKEN is not set).
 If the opening queue still has unposted items, the evening run may instead publish them, but only 3 at a
 time (and only if at least 3 remain); otherwise skip the opening queue.
 

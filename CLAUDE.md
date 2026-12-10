@@ -31,6 +31,8 @@ Morning run:
 Midday run: read the state file. mode "panorama": publish -2 (only if -3 is published). mode "align" (or no
    state file): check media_count; if % 3 != 0 publish one standalone single card, else publish nothing.
 Evening run: mode "panorama": publish -1 (only if -2 is published). mode "align"/no state: same as midday.
+Threads: after the evening run's Instagram part, follow THREADS.md (carousel of today's 3 tiles; skips itself
+   if GOODDEEDS_THREADS_TOKEN is not set).
 Never publish tiles out of order (3, then 2, then 1). If a tile failed earlier, the next run publishes the missing
 tile first, still in order. Before publishing anything, check the recent media list: if the same file/caption is
 already live, do not publish it again. Always git pull main first; commit + push before each publish

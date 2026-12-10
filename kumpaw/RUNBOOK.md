@@ -57,3 +57,5 @@ missing post shifts every row. Each piece must still make sense alone (own headl
    Report the permalink.
 9. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
    If a piece fails, the later slots still publish their own pieces; say in the report which piece is missing.
+10. Evening slot only (piece 1), after the Instagram step: follow THREADS.md in the repo root with --account kumpaw
+   (carousel of today's 3 pieces; skips itself if KUMPAW_THREADS_TOKEN is not set).
