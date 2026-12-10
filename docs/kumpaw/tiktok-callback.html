@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#3B2A20;background:#FFF3D6}h1{color:#2FA7B0}code{background:#fff;padding:2px 6px;border-radius:6px;word-break:break-all}</style><title>Kumpaw Publisher – TikTok connected</title></head><body>
+<h1>TikTok login received</h1><p id="m">Reading the code…</p><p><code id="c"></code></p>
+<p><button onclick="navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy this whole link</button></p>
+<p>Paste the copied link back to Claude in the project thread. The code expires in a few minutes.</p>
+<script>const q=new URLSearchParams(location.search);const c=q.get('code'),e=q.get('error');
+document.getElementById('m').textContent=c?'Code received:':(e?('TikTok returned an error: '+e+' '+(q.get('error_description')||'')):'No code in this link.');
+document.getElementById('c').textContent=c||'';</script></body></html>
