@@ -58,7 +58,11 @@ time (and only if at least 3 remain); otherwise skip the opening queue.
    enable harm, no bashing of competitors, people or other tech stacks. Never claim Qode clients, projects,
    prices, team size, features or services beyond the facts listed under Content direction.
 7. Commit and push to main before publishing (Meta fetches media from the commit's raw URL).
-   Report every permalink in Indonesian.
+9. REPORT (Pak D, 2026-12-10): end every run with one reply to Pak D in Indonesian listing each post made
+   this run: platform, type (Reel / post kiri, tengah, kanan), short topic, and its own link, e.g.
+   "Instagram @qode.official, Reel Qshop: https://www.instagram.com/reel/...". Include every platform posted
+   to in this run (Instagram today; Threads/LinkedIn/YouTube too if those are ever added). If the run skipped
+   or failed, say so in the report with the reason.
 8. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
 
 ## LinkedIn (evening run only, after the Instagram panorama)
