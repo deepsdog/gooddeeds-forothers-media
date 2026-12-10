@@ -59,3 +59,10 @@ missing post shifts every row. Each piece must still make sense alone (own headl
    If a piece fails, the later slots still publish their own pieces; say in the report which piece is missing.
 10. Evening slot only (piece 1), after the Instagram step: follow THREADS.md in the repo root with --account kumpaw
    (carousel of today's 3 pieces; skips itself if KUMPAW_THREADS_TOKEN is not set).
+
+## Report (required, Pak D 2026-12-10)
+Every scheduled run ends with one reply to Pak D in Indonesian in its thread, even when nothing was published:
+- for each post published this run: platform (Instagram @kumpaw.app; add Threads, YouTube or TikTok only if
+  this run actually posted there), which panorama piece (kanan/tengah/kiri), headline, time in WIB, and the
+  permalink as a clickable link;
+- if nothing was published or a step failed: what happened and what (if anything) Pak D needs to do.
