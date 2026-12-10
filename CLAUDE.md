@@ -35,6 +35,17 @@ tile first, still in order. Before publishing anything, check the recent media l
 already live, do not publish it again. Always git pull main first; commit + push before each publish
 (publish.py uses the commit's raw URL).
 
+## YouTube Shorts (evening run, after tile -1 is published; panorama mode only)
+1. python3 tools/make_short.py posts/panorama/YYYY-MM-DD posts/panorama/YYYY-MM-DD-short.mp4 --handle @gooddeeds_forothers
+   (do not commit the mp4; it is rebuilt from the tiles). Check 2 frames with ffmpeg.
+2. Write posts/panorama/YYYY-MM-DD-yt.txt: first line "TITLE: <hook, max 90 chars>", then a 40-120 word
+   Indonesian description of the whole idea (no "lihat profil/grid" wording; you may invite people to follow
+   @gooddeeds_forothers on Instagram), then the hashtags from the captions.
+3. python3 tools/yt_upload.py posts/panorama/YYYY-MM-DD-short.mp4 posts/panorama/YYYY-MM-DD-yt.txt
+   Then commit + push the -yt.txt and youtube-uploads.json. Report the Shorts link.
+4. "YOUTUBE SKIPPED" = not set up yet: just mention it. Any YouTube error must not block or undo Instagram;
+   no retry loops (invalid_grant = token revoked, quotaExceeded = try next day).
+
 ## Content (all runs)
 1. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer $IG_ACCESS_TOKEN). Do not repeat an idea or headline from those captions.
