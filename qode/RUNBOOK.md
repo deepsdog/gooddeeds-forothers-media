@@ -43,7 +43,8 @@ render). Render to qode/posts/reels/YYYY-MM-DD-<topic>.mp4, check frames with ff
 caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed
 
 ## YouTube Shorts (morning run, after the Reel is published)
-The same Reel goes to the Qode YouTube channel as a Short. Write qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt:
+The same Reel goes to the Qode YouTube channel (@qodeofficial5477, "Qode Official", since 2026-12-11;
+qode/config.json youtube.channel_id guards it) as a Short. Write qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt:
 first line "TITLE: <hook, max 90 chars>", then the Reel caption adapted for YouTube ("DM kami" becomes
 "DM @qode.official di Instagram"), then its hashtags. Then:
 python3 tools/yt_upload.py qode/posts/reels/YYYY-MM-DD-<topic>.mp4 qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt --account qode
