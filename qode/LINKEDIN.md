@@ -1,5 +1,9 @@
 # Qode LinkedIn (www.linkedin.com/in/qode/)
 
+**PAUSED since 2026-12-11 09:14 WIB (Pak D): no automatic LinkedIn posts until he says to resume.**
+qode/linkedin.json "paused": true; publish_linkedin.py then exits without posting. Only Pak D may lift it.
+Posts already live stay up.
+
 Pak D (2026-12-10): Qode already has a LinkedIn profile at https://www.linkedin.com/in/qode/ ; Claude manages it.
 It is a personal-profile URL (/in/), so posts go out as a member post (author urn:li:person:...),
 scope w_member_social ("Share on LinkedIn" product, self-serve, no review).

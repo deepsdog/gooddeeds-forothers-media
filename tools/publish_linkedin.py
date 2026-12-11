@@ -4,7 +4,7 @@ Usage:
   python3 tools/publish_linkedin.py --account qode <caption.txt> [img1.jpg img2.jpg ...] [--dry-run]
   python3 tools/publish_linkedin.py --account qode --whoami      # check the token, print the author URN
 
-Config: <account>/linkedin.json
+Config: <account>/linkedin.json  ("paused": true makes every publish a no-op that prints {"skipped":"paused"})
   {"author_urn": "urn:li:person:XXXX" | "urn:li:organization:NNN" | "SET_ME",
    "token_env": "QODE_LINKEDIN_TOKEN", "api_version": "202511"}
 If author_urn is SET_ME the script reads the member id from /v2/userinfo (needs scopes openid profile)
@@ -29,6 +29,10 @@ DRY = "--dry-run" in args; WHOAMI = "--whoami" in args
 args = [a for a in args if not a.startswith("--")]
 CFG_PATH = os.path.join(ROOT, ACCOUNT, "linkedin.json")
 CFG = json.load(open(CFG_PATH))
+if CFG.get("paused") and not WHOAMI and not DRY:
+    # Pak D 2026-12-11: all automatic LinkedIn posting is paused until he says to resume.
+    print(json.dumps({"skipped": "paused", "account": ACCOUNT, "note": CFG.get("paused_note", "")}, ensure_ascii=False))
+    sys.exit(0)
 TOKEN = os.environ.get(CFG.get("token_env", "LINKEDIN_ACCESS_TOKEN"), "")
 if not TOKEN and not DRY:
     sys.exit(f"{CFG.get('token_env')} is not set in this environment")
