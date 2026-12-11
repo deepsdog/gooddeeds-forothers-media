@@ -1,4 +1,5 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
+Carousel: python3 tools/publish.py --carousel posts/stories/X-01.jpg,posts/stories/X-02.jpg,... caption.txt (2-10 JPEGs, in order)
 Usage: python3 tools/publish.py posts/2026-12-09-am.jpg|.mp4 (mp4 = Reel; add --no-feed to keep it out of the main feed, Reels tab only) posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
 --account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
 (gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
@@ -52,7 +53,36 @@ def find_uid():
             print("account:", name, "id:", ig_id, "(add this id to config.json)"); return ig_id
     sys.exit(f"IG account {want or '?'} not found for this token; seen: {found}")
 
+def wait(cid, tries):
+    for _ in range(tries):
+        st = call("GET", f"/{cid}", {"fields": "status_code"}).get("status_code")
+        if st == "FINISHED": return
+        if st in ("ERROR", "EXPIRED"): sys.exit(f"container {cid} status {st}")
+        time.sleep(5)
+
+def carousel():
+    files = sys.argv[sys.argv.index("--carousel") + 1].split(",")
+    cap = [a for a in sys.argv[1:] if a.endswith(".txt")][0]
+    caption = open(cap, encoding="utf-8").read().strip()
+    assert 2 <= len(files) <= 10, "carousel needs 2-10 images"
+    for f in files:
+        with urllib.request.urlopen(urllib.request.Request(RAW + f, method="HEAD"), timeout=30) as r:
+            assert r.status == 200 and "image/jpeg" in r.headers.get("Content-Type", ""), f"{f} not public as JPEG"
+    if "--dry-run" in sys.argv:
+        print("dry run ok:", len(files), "slides", len(caption), "chars"); return
+    uid = CFG["ig_user_id"]
+    print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
+    kids = []
+    for f in files:
+        k = call("POST", f"/{uid}/media", {"image_url": RAW + f, "is_carousel_item": "true"})["id"]
+        wait(k, 20); kids.append(k)
+    c = call("POST", f"/{uid}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption})["id"]
+    wait(c, 30)
+    p = call("POST", f"/{uid}/media_publish", {"creation_id": c})
+    print(json.dumps(call("GET", f"/{p['id']}", {"fields": "permalink,timestamp"})))
+
 def main():
+    if "--carousel" in sys.argv: return carousel()
     img, cap = sys.argv[1], sys.argv[2]
     caption = open(cap, encoding="utf-8").read().strip()
     url = RAW + img

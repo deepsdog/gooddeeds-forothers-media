@@ -1,0 +1,57 @@
+{
+ "brand": "gooddeeds",
+ "theme": "ocean",
+ "handle": "@gooddeeds_forothers",
+ "title": "Payung yang Kembali",
+ "slides": [
+  {
+   "kind": "cover",
+   "kicker": "Cerita akhir pekan",
+   "headline": "Payung yang Kembali",
+   "body": "Sebuah cerita pendek (fiksi) tentang bagaimana kepercayaan tumbuh.",
+   "emoji": "☂️"
+  },
+  {
+   "kind": "story",
+   "kicker": "Sore itu",
+   "headline": "Hujan deras. Rina terjebak di halte tanpa payung.",
+   "body": "Bu Sari, tetangga yang jarang ia ajak bicara, menyodorkan payung birunya.\n\"Pakai saja. Kembalikan kapan-kapan.\"",
+   "emoji": "🌧️"
+  },
+  {
+   "kind": "story",
+   "kicker": "Besok paginya",
+   "headline": "\"Kapan-kapan\" itu mudah sekali dilupakan.",
+   "body": "Tapi pagi itu, payung biru sudah tergantung di pagar Bu Sari. Kering, terlipat rapi, dengan secarik kertas: \"Terima kasih, Bu. Sangat menolong.\"",
+   "emoji": "📝"
+  },
+  {
+   "kind": "story",
+   "kicker": "Tidak ada yang melihat",
+   "headline": "Hal kecil. Tanpa saksi. Tanpa pamrih.",
+   "body": "Rina tidak sedang membangun citra. Ia hanya menepati janji kecil, karena memang begitu seharusnya.",
+   "emoji": "🤫"
+  },
+  {
+   "kind": "story",
+   "kicker": "Tiga bulan kemudian",
+   "headline": "Rina harus mudik, dan butuh orang untuk dititipi kunci rumah.",
+   "body": "Bu Sari menjawab tanpa ragu:\n\"Titip ke saya saja. Kamu orang yang bisa dipercaya.\"",
+   "emoji": "🔑"
+  },
+  {
+   "kind": "fact",
+   "kicker": "Tahukah kamu?",
+   "headline": "Ilmuwan menyebutnya indirect reciprocity.",
+   "body": "Nowak & Sigmund (1998, 2005): orang cenderung menolong mereka yang dikenal suka menolong. Reputasi terbentuk pelan-pelan, dari tindakan kecil yang konsisten.",
+   "emoji": "🔁"
+  },
+  {
+   "kind": "end",
+   "kicker": "Tantangan akhir pekan",
+   "headline": "Kembalikan satu hal yang pernah kamu pinjam.",
+   "body": "Buku, payung, wadah makanan, atau sekadar kabar yang dijanjikan.\nKepercayaan tidak dibeli. Ia dicicil.",
+   "emoji": "🤝"
+  }
+ ]
+}
