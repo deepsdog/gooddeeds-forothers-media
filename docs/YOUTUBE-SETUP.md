@@ -59,6 +59,18 @@ Simpan. Setelah menyimpan, cek bahwa allowed hosts masih berisi `graph.facebook.
 (pernah terhapus saat menyimpan setting). Lalu kabari Claude: Claude akan menjalankan
 `python3 tools/yt_upload.py --check --account <brand>` untuk memastikan tiap token mengarah ke channel yang benar.
 
+## Ganti channel sebuah brand (contoh: Qode ke @qodeofficial5477, 2026-12-11)
+Channel ditentukan oleh refresh token, dan `youtube.channel_id` di config.json brand menjaga agar video
+tidak pernah ter-upload ke channel lain (kalau token salah channel: "YOUTUBE SKIPPED", Instagram tetap jalan).
+1. Login YouTube di browser dengan akun Google yang memegang channel tujuan (pemilik atau Manager channel).
+2. Ulangi langkah 5 di atas (OAuth Playground, client `yt-uploader` yang sama). Di "Choose an account or
+   brand account" pilih channel tujuan (untuk Qode: **Qode Official**, @qodeofficial5477).
+3. Ganti nilai env var brand itu di environment Default (untuk Qode: `YT_REFRESH_TOKEN_QODE`) dengan token baru.
+4. Kabari Claude; `python3 tools/yt_upload.py --check --account qode` harus menulis `OK`.
+
+Channel saat ini: gooddeeds UCD2s6ZT9SfdaRXdpQA1s8KQ, Qode UCt32FeZxsr3tnUulFcYEZeg (@qodeofficial5477,
+sebelumnya UCD8dnGuBkk0jPVGxOdGo47g @qode.official), Kumpaw UCkaKOCyXh_0B8Qi8Wv1LQkw.
+
 ## Catatan teknis
 - Kuota: upload punya jatah sendiri, 100 upload/hari per project Google Cloud; kita pakai 3/hari.
 - Shorts = video vertikal, maksimal 3 menit. Semua video kita 1080x1920, 17-18 detik.
