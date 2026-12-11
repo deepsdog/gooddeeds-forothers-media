@@ -1,5 +1,7 @@
 """Publish one image post to Instagram via the Instagram API with Instagram Login.
 Carousel: python3 tools/publish.py --carousel posts/stories/X-01.jpg,posts/stories/X-02.jpg,... caption.txt (2-10 JPEGs, in order)
+Reel with music: add --audio-id ID (find IDs: GET /ig_audio?audio_type=music&user_id=<ig_user_id>[&search_query=...];
+  no query = trending list; EAA tokens only; only music Meta authorizes for third-party use, not chart hits).
 Usage: python3 tools/publish.py posts/2026-12-09-am.jpg|.mp4 (mp4 = Reel; add --no-feed to keep it out of the main feed, Reels tab only) posts/2026-12-09-am.txt [--dry-run] [--account kumpaw|qode]
 --account NAME reads NAME/config.json (ig_user_id, username, token_env) instead of the root config
 (gooddeeds). Each account uses its own token env var (root: IG_ACCESS_TOKEN).
@@ -99,6 +101,9 @@ def main():
         print("account:", call("GET", f"/{uid}", {"fields": "username"}).get("username"), "id:", uid)
     params = ({"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "false" if "--no-feed" in sys.argv else "true"}
               if reel else {"image_url": url, "caption": caption})
+    if reel and "--audio-id" in sys.argv:  # Instagram Audio API (EAA/Facebook-login tokens only): music from GET /ig_audio
+        params["audio_configuration"] = json.dumps({"audio_id": sys.argv[sys.argv.index("--audio-id") + 1],
+                                                    "audio_volume": 100, "video_volume": 0})
     c = call("POST", f"/{uid}/media", params)
     cid = c["id"]
     for _ in range(60 if reel else 20):
