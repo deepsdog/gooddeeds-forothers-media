@@ -26,6 +26,9 @@ Pak D sometimes supplies his own photos/videos (e.g. QODE x iBox Ignite Summit 2
   3, 2, 1, then Threads/LinkedIn as usual with these tiles. Photo panoramas are made with
   qode/tools/make_photo_panorama.py (spec saved as panorama-spec.json).
 Before publishing, check the recent captions: if the same caption is already live, do not publish it again.
+If qode/posts/scheduled/<date>/published.json exists, that day's material was already published early
+(Pak D asked): the run publishes NOTHING for the items listed there (Reel, panorama, Threads, LinkedIn, YouTube)
+and does not render a replacement; just report the links from published.json.
 These posts may name iBox and the event (Pak D's material), but never claim Qode is an Apple partner, never
 name people from the video, and never claim more than FACTS.md says about Qcard/Qdevices.
 
