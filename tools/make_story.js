@@ -1,6 +1,6 @@
 // Render a weekend story carousel: N slides of 1080x1350 (4:5) that read as one swipeable story.
 // Usage: node tools/make_story.js spec.json <prefix>     -> <prefix>-01.jpg ... <prefix>-NN.jpg + <prefix>-preview.jpg
-// spec: {"brand": "gooddeeds"|"kumpaw", "theme": "sunrise|sage|ocean|rose" (gooddeeds) | "cream|teal" (kumpaw),
+// spec: {"brand": "gooddeeds"|"kumpaw", "theme": "sunrise|sage|ocean|rose" (gooddeeds) | "cream|sunny" (kumpaw; "teal" = sunny),
 //        "handle": "@...", "title": "story title",
 //        "slides": [{"kind": "cover"|"story"|"fact"|"end", "kicker", "headline", "body", "emoji" (optional big illustration)}]}  (5-10 slides)
 // One wide canvas is drawn and cut into slides, so the ribbon line runs across the seams while swiping.
@@ -14,12 +14,14 @@ if (N < 3 || N > 10) { console.error('need 3-10 slides'); process.exit(1); }
 const T = 1080, H = 1350, W = T * N;
 const F = '/usr/share/fonts/opentype/inter/';
 const kp = s.brand === 'kumpaw';
+const KB = kp ? require('../kumpaw/tools/brand') : null;
+const kst = kp ? KB.style(s.theme) : null;
 const THEMES = {
   sunrise: ['#FFDEB2', '#FA9682', '#3C2014', '#E86E46'], sage: ['#E2F0D6', '#8CBA9C', '#193223', '#468C5F'],
   ocean: ['#CEE9FA', '#6496D2', '#0F233C', '#326EBE'], rose: ['#FEE4E8', '#E48CA5', '#461423', '#C85073'],
-  cream: ['#FFF3D6', '#FFE2A8', '#3B2A20', '#2FA7B0'], teal: ['#5CD0CF', '#2FA7B0', '#FFFFFF', '#FFF3D6'],
+  cream: ['#FFF6E5', '#FFE6BC', '#4A2C1A', '#F28C38'], sunny: ['#FFD660', '#FFC23A', '#4A2C1A', '#FFF6E5'],
 };
-const [c1, c2, ink, acc] = THEMES[s.theme] || THEMES[kp ? 'cream' : 'sage'];
+const [c1, c2, ink, acc] = kp ? THEMES[kst.name] : (THEMES[s.theme] || THEMES.sage);
 const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 // ribbon: one wavy line through all slides
 let d = '';
@@ -27,17 +29,17 @@ for (let x = 0; x <= W; x += 12) d += `${x ? 'L' : 'M'}${x} ${(1150 + 70 * Math.
 let dots = '';
 for (let i = 0; i < N * 9; i++) { const x = (i * 977) % W, y = 90 + (i * 613) % 1000, r = 5 + (i * 7) % 12;
   dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="${acc}" opacity="${(0.12 + ((i * 37) % 10) / 40).toFixed(2)}"/>`; }
-const FG = 'file://' + path.resolve(__dirname, '../kumpaw/assets/fg.svg');
 const slide = (t, i) => {
   const k = t.kind || 'story';
   const prog = s.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
-  const art = t.emoji ? `<div class="emo">${esc(t.emoji)}</div>` : kp && (k === 'cover' || k === 'end') ? `<div class="art"><svg width="760" viewBox="170 360 640 370"><image href="${FG}" width="1024" height="1024"/></svg></div>` : '';
+  const art = t.emoji ? `<div class="emo">${esc(t.emoji)}</div>` : kp && (k === 'cover' || k === 'end') ? `<div class="art">${KB.mascot(420)}</div>` : '';
   return `<div class="sl ${k}" style="left:${i * T}px">
-<div class="top"><div class="brand">${kp ? 'KUMPAW' : 'GOOD DEEDS'}</div><div class="num">${i + 1}/${N}</div></div>
+<div class="top"><div class="brand">${kp ? KB.logo(54, kst) : 'GOOD DEEDS'}</div><div class="num">${i + 1}/${N}</div></div>
 <div class="txt" id="t${i}">${t.kicker ? `<div class="kick">${esc(t.kicker)}</div>` : ''}<h1>${esc(t.headline)}</h1>${t.body ? `<div class="body">${esc(t.body)}</div>` : ''}</div>
 ${art}<div class="foot"><div class="prog">${prog}</div><div class="sw">${i < N - 1 ? 'geser &rarr;' : esc(s.handle || '')}</div></div></div>`;
 };
 const html = `<html><head><meta charset="utf-8"><style>
+${kp ? KB.fontCss : ''}
 @font-face{font-family:I;src:url(file://${F}Inter-Medium.otf);font-weight:500}
 @font-face{font-family:I;src:url(file://${F}Inter-Bold.otf);font-weight:700}
 @font-face{font-family:D;src:url(file://${F}InterDisplay-Bold.otf);font-weight:700}
@@ -48,10 +50,10 @@ body{width:${W}px;height:${H}px;overflow:hidden;font-family:I,'Noto Color Emoji'
 svg.bg{position:absolute;left:0;top:0}
 .sl{position:absolute;top:0;width:${T}px;height:${H}px;padding:80px 110px}
 .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px;letter-spacing:3px}
-.brand{color:${kp ? (s.theme === 'teal' ? '#fff' : '#2FA7B0') : ink};opacity:.85}
+.brand{color:${ink};opacity:${kp ? 1 : .85}}
 .num{font-size:28px;opacity:.7}
 .txt{margin-top:90px}
-.kick{display:inline-block;font-weight:700;font-size:28px;letter-spacing:2px;text-transform:uppercase;padding:12px 26px;border-radius:40px;background:${kp ? '#E5533D' : ink};color:${kp ? '#fff' : c1};margin-bottom:44px}
+.kick{display:inline-block;font-weight:700;font-size:28px;letter-spacing:2px;text-transform:uppercase;padding:12px 26px;border-radius:40px;background:${kp ? kst.kickBg : ink};color:${kp ? kst.kickFg : c1};margin-bottom:44px}
 h1{font-family:D;font-weight:700;font-size:74px;line-height:1.08}
 .body{font-weight:500;font-size:42px;line-height:1.45;margin-top:38px;opacity:.92}
 .cover h1{font-size:96px;line-height:1.02;margin-top:20px}
@@ -63,7 +65,8 @@ h1{font-family:D;font-weight:700;font-size:74px;line-height:1.08}
 .prog{display:flex;gap:12px}.prog i{width:16px;height:16px;border-radius:9px;background:${ink};opacity:.25}.prog i.on{opacity:.9;width:44px}
 .sw{font-weight:700;font-size:32px}
 .emo{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-family:'Noto Color Emoji';font-size:200px;line-height:1}
-.art{position:absolute;left:${(T - 760) / 2}px;bottom:150px}
+.art{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center}
+${kp ? `body{font-family:Nu,'Noto Color Emoji'}h1{font-family:Fd;font-weight:600}.body{font-weight:600}` : ''}
 </style></head><body><div id="p">
 <svg class="bg" width="${W}" height="${H}">${dots}<path d="${d}" stroke="${acc}" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/></svg>
 ${s.slides.map(slide).join('')}</div></body></html>`;
