@@ -1,7 +1,10 @@
 # Kumpaw Instagram auto-posting run guide
 
 Kumpaw is a pet app (Flutter, repo deepsdog/pet-app-alpha, web https://deepsdog.github.io/pet-app-alpha/).
-Mascots: a smiling bakpau with a pug and a British Shorthair cat squabbling over it. Owner: Pak D (Indonesian).
+Brand (new since 2026-12-13, Pak D): yellow "K" app icon + lowercase "kumpaw" wordmark, mascot = an orange tabby cat and a
+cream puppy hugging a heart, tagline "Kumpul bareng anabul". Palette yellow #FFC93C, brown #4A2C1A, orange #F28C38, cream #FFF6E5.
+All renderers take it from kumpaw/tools/brand.js + kumpaw/assets/ (logo-horizontal.png, mascot.png, icon-k.png, fonts/).
+The old teal look (bakpau, pug, British Shorthair; kumpaw/assets/fg.svg) is retired: do not use or describe it. Owner: Pak D (Indonesian).
 Account: @kumpaw.app. Schedule: daily 08:00, 13:00 and 18:00 WIB, one panorama piece per run. This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
 
 ## Environment
@@ -20,8 +23,8 @@ out of the grid.) Each piece must still make sense alone (own headline and capti
 Pak D wants weekend feed posts as a multi-slide storytelling carousel with music. On Sat/Sun:
 - 08:00 run: publish the day's story carousel. If kumpaw/stories/YYYY-MM-DD-<topic>-NN.jpg + .txt exist (prepared and
   shown to Pak D earlier), publish those. Otherwise write one: spec for tools/make_story.js
-  {"brand":"kumpaw","theme":"cream|teal","handle":"@kumpaw.app","title","slides":[{"kind","kicker","headline","body","emoji"}]}
-  6-8 slides: 1 "cover" (title, say "fiksi" if fictional), story slides that build one small scene (anabul life, mascots Mochi the pug and Kopi the cat welcome; general safe care tips, "tanya dokter hewan" for health)
+  {"brand":"kumpaw","theme":"cream|sunny","handle":"@kumpaw.app","title","slides":[{"kind","kicker","headline","body","emoji"}]}
+  6-8 slides: 1 "cover" (title, say "fiksi" if fictional), story slides that build one small scene (anabul life, the new mascots (orange cat + cream puppy) welcome, other anabul characters fine; general safe care tips, "tanya dokter hewan" for health)
   optionally 1 "Tahukah kamu?" fact slide (source + year), last
   "end" slide = call to action (existing Kumpaw features only). Same content rules as step 4-7 above; a fictional story must say
   it is fiction (slide 1 and caption), never presented as true. Render:
@@ -71,7 +74,7 @@ Pak D wants weekend feed posts as a multi-slide storytelling carousel with music
      chat between accepted friends, block and report, delete account). Check README/CHANGELOG of
      deepsdog/pet-app-alpha if unsure. Never promise roadmap features or dates; the app is a closed alpha.
    - "Tanya anabul lovers": a light question or poll-style prompt, mascot humour welcome.
-   Alternate style "cream" and "teal" day by day.
+   Alternate style "cream" and "sunny" (yellow) day by day ("teal" still works and means sunny).
 5. Write spec JSON and render: node kumpaw/tools/make_panorama.js spec.json kumpaw/posts/YYYY-MM-DD
    spec: {"style", "tiles": [left, middle, right]}, tile = {"kicker","headline" (<br>, max 2 short lines),
    "body","items":[[emoji,text]] (max 3, none on the middle tile)}. The mascots sit on the middle tile, so keep
