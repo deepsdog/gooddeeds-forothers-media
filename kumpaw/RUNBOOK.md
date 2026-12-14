@@ -115,3 +115,21 @@ One Instagram Reel per day on @kumpaw.app, published with --no-feed so it never 
    python3 tools/publish.py kumpaw/tiktok/YYYY-MM-DD.mp4 kumpaw/reels/YYYY-MM-DD.txt --account kumpaw --no-feed
 5. Report (section above): Instagram @kumpaw.app, "Reel", topic, WIB time, link. OAuthException 190: report
    once, no retry loop. Do not post to TikTok, Threads or YouTube in this run.
+
+## Affiliate (Pak D 2026-12-14; OFF until kumpaw/affiliate.json has "enabled": true)
+Pak D owns the affiliate accounts (Shopee Affiliate first; TikTok Shop / Lazada later) and their payouts. Claude never
+signs up, logs in, or touches bank/KTP/tax data. Links live in kumpaw/affiliate.json (products with active=true).
+- If enabled is false or no product is active: no affiliate content anywhere. Stop reading this section.
+- Link page: python3 kumpaw/tools/make_affiliate_page.py rebuilds docs/kumpaw/rekomendasi.html
+  (https://deepsdog.github.io/gooddeeds-forothers-media/kumpaw/rekomendasi.html), which Pak D puts in the IG/TikTok bio.
+  Rebuild + commit whenever affiliate.json changes.
+- Where: only the Daily Reel (no-feed), at most max_affiliate_reels_per_week (default 2, never two days in a row).
+  Never in the panorama grid pieces, weekend story carousels, Threads or YouTube.
+- Content: the Reel stays a real "Tips anabul" (e.g. play, enrichment, grooming routine); the product is one helpful
+  example, not the topic. Only toys, scratchers, cat trees, beds, crates/playpens (as a calm safe space, never as punishment or for breeding), bowls, litter/boxes, carriers, grooming tools, leashes, and
+  ordinary food without health claims. Never medicine, supplements, vitamins, flea/worm treatments, or animals for sale.
+  No prices, discounts, "termurah", stock, or anything Claude cannot verify; no fake reviews or "dipakai tim Kumpaw".
+- Disclosure (required): caption line 1 starts with "#iklan" and the caption contains
+  "Link afiliasi: Kumpaw dapat komisi kecil kalau kamu beli lewat link di bio, tanpa biaya tambahan buat kamu."
+  Add #iklan to the hashtags too. CTA: "Link produk ada di bio (Rekomendasi Kumpaw)". Captions cannot hold clickable links on IG.
+- Report: mark the Reel "Reel (afiliasi: <product id>)".
