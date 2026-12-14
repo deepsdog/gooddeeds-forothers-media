@@ -1,0 +1,19 @@
+{
+  "video": "../../../assets/drive/how-to-use-qcard.mp4",
+  "speed": 1.25,
+  "trim": [2, 80.7],
+  "bg": "light",
+  "accent": [37, 99, 235],
+  "title": "Cara pakai Qcard",
+  "subtitle": "Dari kartu ke HP, langsung dari aplikasi QODE",
+  "captions": [
+    {"start": 2, "end": 8, "kicker": "Langkah 1", "text": "Buka aplikasi QODE"},
+    {"start": 8, "end": 12, "kicker": "Langkah 2", "text": "Tap menu Qdevices"},
+    {"start": 12, "end": 36, "kicker": "Langkah 3", "text": "Daftarkan kartu: scan QR atau masukkan kodenya"},
+    {"start": 36, "end": 42, "kicker": "Langkah 4", "text": "Perbarui vCard kamu"},
+    {"start": 42, "end": 58, "kicker": "Langkah 5", "text": "Isi datamu, termasuk domain Qsite. Otomatis terhubung ke Qcard"},
+    {"start": 58, "end": 78, "kicker": "Langkah 6", "text": "Bagikan profilmu: Share, Scan, atau Tap"},
+    {"start": 78, "end": 81, "kicker": "Qcard", "text": "Kartu nama yang selalu up to date"}
+  ],
+  "cta": "DM @qode.official"
+}
