@@ -1,0 +1,37 @@
+{
+ "theme": "ocean",
+ "handle": "@gooddeeds_forothers",
+ "scenes": [
+  {
+   "kicker": "15 Desember: Zamenhof Day",
+   "headline": "Satu bahasa, dibagikan gratis untuk semua.",
+   "body": "Kisah nyata tentang kepercayaan yang dibangun lewat kata-kata.",
+   "seconds": 3.0
+  },
+  {
+   "kicker": "Siapa dia?",
+   "headline": "L. L. Zamenhof (1859-1917)",
+   "body": "Lahir 15 Desember 1859 di Bialystok, kota tempat banyak kelompok berbicara bahasa berbeda dan sering saling curiga.",
+   "seconds": 4.5
+  },
+  {
+   "kicker": "Tahun 1887",
+   "headline": "Ia memperkenalkan Esperanto.",
+   "body": "Bahasa netral yang mudah dipelajari. Ia menulis dengan nama samaran Doktoro Esperanto, artinya \"orang yang berharap\".",
+   "seconds": 4.5
+  },
+  {
+   "kicker": "Yang jarang diketahui",
+   "headline": "Ia tidak mengklaim hak miliknya.",
+   "body": "Zamenhof melepas hak pribadinya: bahasa itu milik semua orang. Karena tak dimiliki siapa pun, orang dari mana saja berani mempercayainya.",
+   "seconds": 5.0
+  },
+  {
+   "kicker": "Coba hari ini",
+   "headline": "Bicara supaya orang lain mengerti.",
+   "body": "Pakai kata sederhana, sapa rekan dengan bahasanya, atau jelaskan ulang dengan sabar. Dimengerti adalah awal dipercaya.",
+   "seconds": 4.5
+  }
+ ],
+ "outro": "Bahasa yang menyatukan, kepercayaan yang menguatkan."
+}
