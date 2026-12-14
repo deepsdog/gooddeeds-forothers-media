@@ -32,6 +32,17 @@ and does not render a replacement; just report the links from published.json.
 These posts may name iBox and the event (Pak D's material), but never claim Qode is an Apple partner, never
 name people from the video, and never claim more than FACTS.md says about Qcard/Qdevices.
 
+## Pak D's real material library (Google Drive daunmint, folder "QODE"; Pak D 2026-12-14)
+Pak D wants real Qode material used in posts instead of only generated graphics. Already copied to
+qode/assets/drive/ (see qode/assets/drive/CATALOG.md for what each file is, its Drive link and the rules):
+how-to-use-qcard.mp4 (official app tutorial), Qcard LITE white/black card designs. When you render a new
+Qcard/Qdevices Reel or panorama, prefer these assets:
+- a real video: python3 qode/tools/make_video_reel.py spec.json out.mp4 --frames dir (video full width,
+  title on top, timed Indonesian captions below; source audio is dropped);
+- photos/cards/stills: compose 1080x1920 scenes and render with qode/tools/make_photo_reel.py.
+Do not reuse the same clip/scene combination as a recent Reel. Never use Drive files that show client
+brands (custom cards for real brands, contracts, purchase orders, price lists).
+
 ## Morning run (am): one Reel, Reels tab only
 Every day, exactly one Reel (Pak D 2026-12-10: never skipped, never doubled). First run
 python3 tools/ig_status.py --account qode: if reels_today is not empty, today's Reel is already live: publish
@@ -43,7 +54,8 @@ render). Render to qode/posts/reels/YYYY-MM-DD-<topic>.mp4, check frames with ff
 caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed
 
 ## YouTube Shorts (morning run, after the Reel is published)
-The same Reel goes to the Qode YouTube channel as a Short. Write qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt:
+The same Reel goes to the Qode YouTube channel (@qodeofficial5477, "Qode Official", since 2026-12-11;
+qode/config.json youtube.channel_id guards it) as a Short. Write qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt:
 first line "TITLE: <hook, max 90 chars>", then the Reel caption adapted for YouTube ("DM kami" becomes
 "DM @qode.official di Instagram"), then its hashtags. Then:
 python3 tools/yt_upload.py qode/posts/reels/YYYY-MM-DD-<topic>.mp4 qode/posts/reels/YYYY-MM-DD-<topic>-yt.txt --account qode

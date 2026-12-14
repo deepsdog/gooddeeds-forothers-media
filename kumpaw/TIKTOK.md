@@ -13,10 +13,10 @@ Pak D taps Post (used until TikTok audits the app). Direct = posts publicly by i
 
 ## Each daily run
 1. Files are kumpaw/tiktok/YYYY-MM-DD.mp4 + .txt (+ -spec.json, -cover.jpg). If today's mp4 exists, go to 4.
-2. Spec for kumpaw/tools/make_tiktok.js: {"style":"cream|teal","scenes":[{"kicker","headline","body",
+2. Spec for kumpaw/tools/make_tiktok.js: {"style":"cream|sunny","scenes":[{"kicker","headline","body",
    "emoji" (optional; omitted = mascots),"seconds"}],"cta":"Follow @kumpaw.app"}. 3-5 scenes, 12-20 s total.
    Scene 1 is the hook (a question or surprising claim, max ~6 words headline). A logo closing scene is
-   added automatically. Alternate cream/teal and rotate formats: Fitur Kumpaw, Tips anabul, Tahukah kamu?,
+   added automatically. Alternate cream/sunny and rotate formats: Fitur Kumpaw, Tips anabul, Tahukah kamu?,
    Tanya anabul lovers. Tahukah kamu? must name the source (author + journal/org + year) on screen.
 3. Render: node kumpaw/tools/make_tiktok.js kumpaw/tiktok/YYYY-MM-DD-spec.json kumpaw/tiktok/YYYY-MM-DD.mp4
    (exits 1 on text overflow: shorten). LOOK at the -scenes/*.png before posting.

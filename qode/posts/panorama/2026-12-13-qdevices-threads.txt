@@ -1,0 +1,8 @@
+Kartu nama cetak berhenti berguna begitu isinya berubah atau kartunya hilang.
+
+Qdevices dari Qode menjawabnya dalam tiga langkah:
+1. Tap atau scan: kartu fisik siap NFC dan QR code.
+2. Edit kapan saja: ubah konten dari QODE Dashboard atau App tanpa ganti kartu.
+3. Lost mode: hapus data dari jauh atau aktifkan lost mode saat kartu hilang.
+
+Mana yang paling kamu butuhkan? #qode

@@ -24,6 +24,7 @@ morning slot publishes <prefix>-3.jpg (right), midday slot -2 (middle), evening 
 Slot = Jakarta time (Asia/Jakarta): before 11:00 morning, 11:00-15:59 midday, from 16:00 evening.
 State file: posts/panorama/YYYY-MM-DD-state.json, {"published": {"3": permalink, ...}, "mode": "panorama"|"align"}.
 
+On Saturday/Sunday (Jakarta date) skip this section: follow "Weekend story carousel" below.
 Morning run:
 1. python3 tools/ig_status.py and read feed_count (grid posts only; never use media_count, which also
    counts the daily no-feed Reels). If feed_count % 3 != 0 the grid is misaligned: set mode "align",
@@ -45,6 +46,33 @@ tile first, still in order. Before publishing anything, check the recent media l
 already live, do not publish it again. Always git pull main first; commit + push before each publish
 (publish.py uses the commit's raw URL).
 
+## Weekend story carousel (Saturday + Sunday, Jakarta date; Pak D 2026-12-11; overrides "Panorama day" on weekends)
+Pak D wants weekend feed posts as a multi-slide storytelling carousel with music. On Sat/Sun:
+- 08:00 run: publish the day's story carousel. If posts/stories/YYYY-MM-DD-<topic>-NN.jpg + .txt exist (prepared and
+  shown to Pak D earlier), publish those. Otherwise write one: spec for tools/make_story.js
+  {"brand":"gooddeeds","theme","handle":"@gooddeeds_forothers","title","slides":[{"kind","kicker","headline","body","emoji"}]}
+  6-8 slides: 1 "cover" (title, say "fiksi" if fictional), story slides that build one small scene (a person keeps a
+  small promise / helps quietly, and later is trusted), optionally 1 "fact" slide (real finding, author + year), last
+  "end" slide = the concrete weekend challenge. Same CONTENT DIRECTION and Rules as below; a fictional story must say
+  it is fiction (slide 1 and caption), never presented as true. Render:
+  node tools/make_story.js posts/stories/YYYY-MM-DD-<topic>.json posts/stories/YYYY-MM-DD-<topic>  (exits on overflow:
+  shorten). LOOK at the -preview.jpg. Caption .txt per "Captions" (say "geser" / swipe; no "lihat profil/panorama").
+  Commit spec, slides (not -preview.jpg) and txt, push main, then:
+  python3 tools/publish.py --carousel <comma-separated -01..-NN.jpg> posts/stories/YYYY-MM-DD-<topic>.txt
+  State file posts/panorama/YYYY-MM-DD-state.json {"mode":"story","published":{"story":permalink}}.
+- 13:00 run: publish nothing. 18:00 run: Saturday nothing. Sunday: python3 tools/ig_status.py; if feed_count % 3 != 0,
+  publish one more short story carousel (4-6 slides, different topic);
+  if still % 3 != 0 after it, Monday's morning align mode fixes it. No Threads and no YouTube Short on weekends.
+- Music: the API cannot attach music to carousels. Remind Pak D in the report that he can add a trending song himself
+  in the Instagram app (open the post link, ⋯ > Edit > add/replace audio).
+- Weekend Daily Reel (20:00): instead of a new Reel topic, turn today's story into a slideshow with music:
+  python3 tools/make_story_reel.py posts/stories/YYYY-MM-DD-<topic>  -> <prefix>-reel.mp4 (check 2 frames with ffmpeg).
+  Pick music: GET https://graph.facebook.com/v23.0/ig_audio?audio_type=music&user_id=<ig_user_id>[&search_query=calm|warm|acoustic]
+  (no query = trending). Choose a calm, warm, instrumental-friendly track; no religious, political or explicit titles.
+  Commit mp4 + caption txt (posts/reels/YYYY-MM-DD-<topic>.txt), push main, then
+  python3 tools/publish.py posts/stories/YYYY-MM-DD-<topic>-reel.mp4 posts/reels/YYYY-MM-DD-<topic>.txt --no-feed --audio-id <id>
+  Report the song title + artist. If the Audio API errors, publish without --audio-id and say so.
+
 ## YouTube Shorts (evening run, after tile -1 is published; panorama mode only)
 1. python3 tools/make_short.py posts/panorama/YYYY-MM-DD posts/panorama/YYYY-MM-DD-short.mp4 --handle @gooddeeds_forothers
    (do not commit the mp4; it is rebuilt from the tiles). Check 2 frames with ffmpeg.
@@ -57,6 +85,7 @@ already live, do not publish it again. Always git pull main first; commit + push
    no retry loops (invalid_grant = token revoked, quotaExceeded = try next day).
 
 ## Daily Reel (~20:00 WIB, Pak D 2026-12-10; separate scheduled run, Reels tab only)
+On Saturday/Sunday follow "Weekend story carousel" (Weekend Daily Reel) instead of steps 2-3 below.
 One Instagram Reel per day, published with --no-feed so it never enters the grid (the panorama rows stay intact).
 1. git pull main. python3 tools/ig_status.py: if reels_today is not empty, a Reel already went out today:
    publish nothing, report that Reel's link. Never publish a second Reel on the same Jakarta date.

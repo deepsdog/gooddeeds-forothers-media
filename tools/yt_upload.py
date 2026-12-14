@@ -15,6 +15,10 @@ in the account's config.json (gooddeeds: root config.json). Get a refresh token 
 If any of these is missing the script prints "YOUTUBE SKIPPED" and exits 0, so an Instagram run
 never fails because YouTube is not set up yet.
 
+Channel guard: if config.json "youtube.channel_id" is set, the token must belong to that channel; otherwise
+the script prints "YOUTUBE SKIPPED: token is for channel X, expected Y" and exits 0 (nothing is uploaded to
+the wrong channel). Switching a brand to another channel = new refresh token + new channel_id.
+
 Upload log: <account dir>/youtube-uploads.json maps the video path to its YouTube id. A video already in
 the log is not uploaded again (use --force to override). Commit the log after an upload.
 Quota: videos.insert has its own bucket (default 100 uploads/day per Google Cloud project).
@@ -83,6 +87,8 @@ def main():
     if "--check" in A:
         tok = access_token(); cid, name = channel(tok)
         print(f"{ACCOUNT}: channel {name!r} id {cid}" if cid else f"{ACCOUNT}: token has no YouTube channel")
+        want = YT.get("channel_id")
+        if want: print("expected", want, "OK" if cid == want else "MISMATCH: get a new refresh token for the expected channel")
         return
     video, cap = A[0], A[1]
     rel = os.path.relpath(os.path.abspath(video), ROOT)
@@ -97,6 +103,11 @@ def main():
     if "--dry-run" in A:
         print(json.dumps(body, ensure_ascii=False, indent=1)); return
     tok = access_token()
+    want = YT.get("channel_id")
+    if want:
+        cid, name = channel(tok)
+        if cid != want:
+            skip(f"token is for channel {name!r} ({cid}), expected {want}; set a new {YT.get('refresh_env')} for that channel")
     size = os.path.getsize(video)
     init = urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",

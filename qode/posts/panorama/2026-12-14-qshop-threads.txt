@@ -1,0 +1,8 @@
+Buka toko online sendiri sering terhenti di urusan teknis: pembayaran, ongkir, biaya platform.
+
+Qshop dari Qode dibuat untuk itu:
+1. Payment gateway dan opsi pengiriman sudah terintegrasi.
+2. Tanpa langganan, biaya transaksi rendah.
+3. Satu toko untuk jualan online dan offline, plus pantau penjualan, affiliate, dan komisi.
+
+Kalau buka toko online sendiri, bagian mana yang paling bikin ragu? #qode

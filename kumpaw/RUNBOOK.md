@@ -1,7 +1,10 @@
 # Kumpaw Instagram auto-posting run guide
 
 Kumpaw is a pet app (Flutter, repo deepsdog/pet-app-alpha, web https://deepsdog.github.io/pet-app-alpha/).
-Mascots: a smiling bakpau with a pug and a British Shorthair cat squabbling over it. Owner: Pak D (Indonesian).
+Brand (new since 2026-12-13, Pak D): yellow "K" app icon + lowercase "kumpaw" wordmark, mascot = an orange tabby cat and a
+cream puppy hugging a heart, tagline "Kumpul bareng anabul". Palette yellow #FFC93C, brown #4A2C1A, orange #F28C38, cream #FFF6E5.
+All renderers take it from kumpaw/tools/brand.js + kumpaw/assets/ (logo-horizontal.png, mascot.png, icon-k.png, fonts/).
+The old teal look (bakpau, pug, British Shorthair; kumpaw/assets/fg.svg) is retired: do not use or describe it. Owner: Pak D (Indonesian).
 Account: @kumpaw.app. Schedule: daily 08:00, 13:00 and 18:00 WIB, one panorama piece per run. This guide replaces the root CLAUDE.md (that one is for @gooddeeds_forothers).
 
 ## Environment
@@ -16,6 +19,33 @@ so the row reads left to right once all three are up. Never post anything else t
 missing post shifts every row. (The daily Reel below is fine: it is published with --no-feed and stays
 out of the grid.) Each piece must still make sense alone (own headline and caption).
 
+## Weekend story carousel (Saturday + Sunday, Jakarta date; Pak D 2026-12-11; overrides the grid rule on weekends)
+Pak D wants weekend feed posts as a multi-slide storytelling carousel with music. On Sat/Sun:
+- 08:00 run: publish the day's story carousel. If kumpaw/stories/YYYY-MM-DD-<topic>-NN.jpg + .txt exist (prepared and
+  shown to Pak D earlier), publish those. Otherwise write one: spec for tools/make_story.js
+  {"brand":"kumpaw","theme":"cream|sunny","handle":"@kumpaw.app","title","slides":[{"kind","kicker","headline","body","emoji"}]}
+  6-8 slides: 1 "cover" (title, say "fiksi" if fictional), story slides that build one small scene (anabul life, the new mascots (orange cat + cream puppy) welcome, other anabul characters fine; general safe care tips, "tanya dokter hewan" for health)
+  optionally 1 "Tahukah kamu?" fact slide (source + year), last
+  "end" slide = call to action (existing Kumpaw features only). Same content rules as step 4-7 above; a fictional story must say
+  it is fiction (slide 1 and caption), never presented as true. Render:
+  node tools/make_story.js kumpaw/stories/YYYY-MM-DD-<topic>.json kumpaw/stories/YYYY-MM-DD-<topic>  (exits on overflow:
+  shorten). LOOK at the -preview.jpg. Caption .txt per step 6 (say "geser" / swipe; no "lihat profil/panorama").
+  Commit spec, slides (not -preview.jpg) and txt, push main, then:
+  python3 tools/publish.py --carousel <comma-separated -01..-NN.jpg> kumpaw/stories/YYYY-MM-DD-<topic>.txt --account kumpaw
+  Dedupe via the recent media list (same first caption line = already published).
+- 13:00 run: publish nothing. 18:00 run: Saturday nothing. Sunday: python3 tools/ig_status.py --account kumpaw; if feed_count % 3 != 0,
+  publish one more short story carousel (4-6 slides, different topic);
+  if still % 3 != 0 after it, note it in the report (Monday rows will be offset). No Threads and no YouTube Short on weekends.
+- Music: the API cannot attach music to carousels. Remind Pak D in the report that he can add a trending song himself
+  in the Instagram app (open the post link, ⋯ > Edit > add/replace audio).
+- Weekend Daily Reel (20:00; replaces the TikTok-video Reel on Instagram only, TikTok unchanged): instead of a new Reel topic, turn today's story into a slideshow with music:
+  python3 tools/make_story_reel.py kumpaw/stories/YYYY-MM-DD-<topic>  -> <prefix>-reel.mp4 (check 2 frames with ffmpeg).
+  Pick music: GET https://graph.facebook.com/v23.0/ig_audio?audio_type=music&user_id=<ig_user_id>[&search_query=happy|playful|cute]
+  (no query = trending). Choose a cheerful, playful track; no religious, political or explicit titles.
+  Commit mp4 + caption txt (kumpaw/reels/YYYY-MM-DD-<topic>.txt), push main, then
+  python3 tools/publish.py kumpaw/stories/YYYY-MM-DD-<topic>-reel.mp4 kumpaw/reels/YYYY-MM-DD-<topic>.txt --no-feed --audio-id <id> --account kumpaw
+  Report the song title + artist. If the Audio API errors, publish without --audio-id and say so.
+
 ## YouTube Shorts (18:00 run only, after piece 1 is published)
 1. python3 tools/make_short.py kumpaw/posts/YYYY-MM-DD kumpaw/posts/YYYY-MM-DD-short.mp4 --handle @kumpaw.app
    (needs all 3 pieces; do not commit the mp4). Check 2 frames with ffmpeg.
@@ -28,6 +58,7 @@ out of the grid.) Each piece must still make sense alone (own headline and capti
    loops (invalid_grant = token revoked, quotaExceeded = try next day).
 
 ## Each scheduled run
+0. Saturday/Sunday (Jakarta date): follow "Weekend story carousel" above instead of the steps below.
 1. Slot by Jakarta time: before 11:00 = piece 3; 11:00-15:59 = piece 2; from 16:00 = piece 1.
 2. Fetch recent posts: GET https://<host>/v23.0/<ig_user_id>/media?fields=caption,timestamp&limit=60
    (Authorization: Bearer the token above). If the first line of today's piece caption is already there,
@@ -43,7 +74,7 @@ out of the grid.) Each piece must still make sense alone (own headline and capti
      chat between accepted friends, block and report, delete account). Check README/CHANGELOG of
      deepsdog/pet-app-alpha if unsure. Never promise roadmap features or dates; the app is a closed alpha.
    - "Tanya anabul lovers": a light question or poll-style prompt, mascot humour welcome.
-   Alternate style "cream" and "teal" day by day.
+   Alternate style "cream" and "sunny" (yellow) day by day ("teal" still works and means sunny).
 5. Write spec JSON and render: node kumpaw/tools/make_panorama.js spec.json kumpaw/posts/YYYY-MM-DD
    spec: {"style", "tiles": [left, middle, right]}, tile = {"kicker","headline" (<br>, max 2 short lines),
    "body","items":[[emoji,text]] (max 3, none on the middle tile)}. The mascots sit on the middle tile, so keep
@@ -57,7 +88,9 @@ out of the grid.) Each piece must still make sense alone (own headline and capti
    python3 tools/publish.py kumpaw/posts/YYYY-MM-DD-N.jpg kumpaw/posts/YYYY-MM-DD-N.txt --account kumpaw
    Report the permalink.
 9. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
-   If a piece fails, the later slots still publish their own pieces; say in the report which piece is missing.
+   Catch-up rule (2026-12-14): never publish out of order (3, then 2, then 1). Before publishing this slot's piece,
+   check the recent media list for today's earlier pieces; if one is missing (an earlier run failed), publish the
+   missing piece(s) first, in order, then this slot's piece. Say in the report which pieces were caught up.
 10. Evening slot only (piece 1), after the Instagram step: follow THREADS.md in the repo root with --account kumpaw
    (carousel of today's 3 pieces; skips itself if KUMPAW_THREADS_TOKEN is not set).
 
@@ -69,6 +102,7 @@ Every scheduled run ends with one reply to Pak D in Indonesian in its thread, ev
 - if nothing was published or a step failed: what happened and what (if anything) Pak D needs to do.
 
 ## Daily Reel (~20:00 WIB, Pak D 2026-12-10; separate scheduled run, Reels tab only)
+On Saturday/Sunday follow "Weekend story carousel" (Weekend Daily Reel) instead of steps 2-3 below.
 One Instagram Reel per day on @kumpaw.app, published with --no-feed so it never enters the grid.
 1. git pull main. python3 tools/ig_status.py --account kumpaw: if reels_today is not empty, a Reel already
    went out today: publish nothing, report that Reel's link. Never two Reels on one Jakarta date.

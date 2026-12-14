@@ -36,8 +36,21 @@ Portfolio" (2026-11-20). Use ONLY these facts. If a fact is not here, do not cla
 
 ## Qscale
 - Smart scale used for gold recording.
+- Components (Pak D's Drive, folder QODE/AGREEMENT/BTS QSCALE, 2025): portable precision scale in a custom
+  aluminium frame enclosure with acrylic cover and base; camera (webcam) above the scale; RFID scanner;
+  custom software (server-client, Windows 10/11) that records the weighing; delivery includes testing,
+  fine tuning, user acceptance and commissioning, hand-over and technology transfer.
+  Never name the component brands, the price, the client or the bank in that document.
 - Pak D decided (2026-12-10): post Qscale WITHOUT mentioning any bank or client. Say it is Qode's smart
   scale used for gold recording; never say who uses it.
+
+## Qcard material from Pak D's Drive (folder QODE, 2022)
+- Qcard LITE exists in white and black; front shows "Qcard LITE" and "QODE", the back has a QR code and
+  "Designed and manufactured by QODE Tech - Indonesia".
+- Official "How to use Qcard" video (qode/assets/drive/how-to-use-qcard.mp4): open QODE app, tap Qdevices,
+  register the device (scan or insert code), update vCard, fill in the details (Qsite domain in the website
+  field connects automatically to the Qcard), share via Share, Scan or Tap.
+- Drive also has custom cards made for real brands (2022 promos): do NOT post or name them.
 
 ## Do not claim
 - Prices or plans (the 2024 deck lists plans; they may be outdated).
