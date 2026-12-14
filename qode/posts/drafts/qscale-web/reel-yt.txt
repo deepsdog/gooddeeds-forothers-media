@@ -1,0 +1,6 @@
+TITLE: Qscale versi web: timbang emas langsung di browser | QODE
+Qscale, smart scale buatan Qode untuk pencatatan emas, kini terhubung langsung ke sistem berbasis web. Izinkan kamera sekali, hubungkan timbangan lewat USB, lalu saat berat stabil angkanya otomatis masuk ke form tanpa ketik ulang, lengkap dengan foto bukti dari kamera. Untuk tim IT, integrasinya cukup beberapa baris JavaScript dengan dokumentasi dan contoh halaman.
+
+Butuh perangkat ukur yang tersambung ke sistem? DM @qode.official di Instagram.
+
+#qode #qscale #smartscale #webapp #iot #integrasi
