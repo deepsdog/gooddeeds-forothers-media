@@ -126,7 +126,7 @@ signs up, logs in, or touches bank/KTP/tax data. Links live in kumpaw/affiliate.
 - Where: only the Daily Reel (no-feed), at most max_affiliate_reels_per_week (default 2, never two days in a row).
   Never in the panorama grid pieces, weekend story carousels, Threads or YouTube.
 - Content: the Reel stays a real "Tips anabul" (e.g. play, enrichment, grooming routine); the product is one helpful
-  example, not the topic. Only toys, scratchers, beds, bowls, litter/boxes, carriers, grooming tools, leashes, and
+  example, not the topic. Only toys, scratchers, cat trees, beds, crates/playpens (as a calm safe space, never as punishment or for breeding), bowls, litter/boxes, carriers, grooming tools, leashes, and
   ordinary food without health claims. Never medicine, supplements, vitamins, flea/worm treatments, or animals for sale.
   No prices, discounts, "termurah", stock, or anything Claude cannot verify; no fake reviews or "dipakai tim Kumpaw".
 - Disclosure (required): caption line 1 starts with "#iklan" and the caption contains

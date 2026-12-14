@@ -1,11 +1,48 @@
 {
   "_note": "Kumpaw affiliate (Pak D 2026-12-14). Claude fills products from links Pak D sends; Pak D owns the affiliate accounts and payouts. enabled=false = no affiliate content in any run.",
-  "enabled": false,
-  "programs": {"shopee": "", "tiktok_shop": "", "lazada": ""},
+  "enabled": true,
+  "programs": {
+    "shopee": "active (Pak D, 2026-12-15)",
+    "tiktok_shop": "",
+    "lazada": ""
+  },
   "max_affiliate_reels_per_week": 2,
   "products": [
-    {"id": "contoh-mainan-kucing", "platform": "shopee", "category": "Mainan", "species": "kucing",
-     "name": "CONTOH: tongkat bulu mainan kucing", "why": "Bikin kucing rumahan tetap aktif bermain 10-15 menit sehari.",
-     "url": "", "active": false}
+    {
+      "id": "pohon-kucing-felt",
+      "platform": "shopee",
+      "shopee_item_id": "27190517078",
+      "shop": "GREENPETS Official Store",
+      "category": "Pohon kucing",
+      "species": "kucing",
+      "name": "Pohon kucing felt multi level dengan terowongan",
+      "why": "Tempat panjat, sembunyi, dan tidur di satu sudut. Kucing rumahan suka tempat tinggi untuk mengamati.",
+      "url": "https://s.shopee.co.id/6AnMpvaw8V",
+      "active": true
+    },
+    {
+      "id": "kandang-anjing-besar",
+      "platform": "shopee",
+      "shopee_item_id": "41822107974",
+      "shop": "GREENPETS Official Store",
+      "category": "Kandang",
+      "species": "anjing",
+      "name": "Kandang anjing besar rangka hollow",
+      "why": "Bisa jadi 'kamar' anjing yang tenang. Pilih ukuran yang cukup untuk berdiri, berbalik, dan rebahan.",
+      "url": "https://s.shopee.co.id/70MTpSXlRg",
+      "active": true
+    },
+    {
+      "id": "playpen-lipat-8-panel",
+      "platform": "shopee",
+      "shopee_item_id": "23171494194",
+      "shop": "PAWSITIVE VIBES",
+      "category": "Playpen",
+      "species": "kucing & anjing",
+      "name": "Playpen tenda lipat 8 panel untuk kucing dan anjing",
+      "why": "Area main sementara yang mudah dilipat, praktis untuk anabul baru di rumah atau saat bepergian.",
+      "url": "https://s.shopee.co.id/7Afu1lX86j",
+      "active": true
+    }
   ]
 }
