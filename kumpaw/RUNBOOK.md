@@ -88,7 +88,9 @@ Pak D wants weekend feed posts as a multi-slide storytelling carousel with music
    python3 tools/publish.py kumpaw/posts/YYYY-MM-DD-N.jpg kumpaw/posts/YYYY-MM-DD-N.txt --account kumpaw
    Report the permalink.
 9. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
-   If a piece fails, the later slots still publish their own pieces; say in the report which piece is missing.
+   Catch-up rule (2026-12-14): never publish out of order (3, then 2, then 1). Before publishing this slot's piece,
+   check the recent media list for today's earlier pieces; if one is missing (an earlier run failed), publish the
+   missing piece(s) first, in order, then this slot's piece. Say in the report which pieces were caught up.
 10. Evening slot only (piece 1), after the Instagram step: follow THREADS.md in the repo root with --account kumpaw
    (carousel of today's 3 pieces; skips itself if KUMPAW_THREADS_TOKEN is not set).
 
