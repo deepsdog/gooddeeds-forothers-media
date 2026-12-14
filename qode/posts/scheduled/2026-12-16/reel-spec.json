@@ -1,0 +1,11 @@
+{
+  "accent": [96, 165, 250],
+  "scenes": [
+    {"image": "scene-01.jpg", "kicker": "Qscale", "headline": "Begini cara kerja\nsmart scale Qode", "body": "Dibuat untuk pencatatan emas.", "seconds": 3.4, "zoom": "in"},
+    {"image": "scene-02.jpg", "kicker": "Timbang", "headline": "Timbangan presisi,\nrangka aluminium", "body": "Dengan penutup akrilik di atasnya.", "seconds": 3.4, "zoom": "in"},
+    {"image": "scene-03.jpg", "kicker": "Foto", "headline": "Kamera merekam\nsetiap penimbangan", "body": "Ada bukti visual untuk tiap data.", "seconds": 3.2, "zoom": "out"},
+    {"image": "scene-04.jpg", "kicker": "Identifikasi", "headline": "RFID reader\nmengenali item", "body": "Tanpa input manual yang rawan salah.", "seconds": 3.2, "zoom": "in"},
+    {"image": "scene-05.jpg", "kicker": "Tercatat", "headline": "Software custom\nmenyatukan semuanya", "body": "Berat, foto, dan ID tercatat otomatis.", "seconds": 3.8, "zoom": "out"}
+  ],
+  "cta": "DM @qode.official"
+}

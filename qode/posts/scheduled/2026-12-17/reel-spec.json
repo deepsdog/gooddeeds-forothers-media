@@ -1,0 +1,12 @@
+{
+  "accent": [96, 165, 250],
+  "scenes": [
+    {"image": "scene-01.jpg", "kicker": "Qcard LITE", "headline": "Kartu nama yang\nnggak pernah basi", "body": "Desain asli Qcard, designed in Indonesia.", "seconds": 3.4, "zoom": "in"},
+    {"image": "scene-02.jpg", "kicker": "Pilih warnamu", "headline": "Putih bersih atau\nhitam elegan", "body": "Minimalis, cuma logo Qcard dan QODE.", "seconds": 3.2, "zoom": "out"},
+    {"image": "scene-03.jpg", "kicker": "Daftar sekali", "headline": "Scan kode di kartu,\nlangsung terhubung", "body": "Lewat aplikasi QODE, menu Qdevices.", "seconds": 3.4, "zoom": "in"},
+    {"image": "scene-04.jpg", "kicker": "Scan", "headline": "QR di belakang kartu", "body": "Kamera HP apa pun bisa membuka profilmu.", "seconds": 3.2, "zoom": "in"},
+    {"image": "scene-05.jpg", "kicker": "Tap", "headline": "Atau cukup tempel\nke HP (NFC)", "body": "Tanpa ketik nomor, tanpa salah eja.", "seconds": 3.2, "zoom": "out"},
+    {"image": "scene-06.jpg", "kicker": "Edit kapan saja", "headline": "Ganti info tanpa\ncetak ulang kartu", "body": "Ubah isi vCard dari aplikasi QODE.", "seconds": 3.8, "zoom": "in"}
+  ],
+  "cta": "DM @qode.official"
+}
