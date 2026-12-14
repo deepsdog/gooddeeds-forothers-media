@@ -1,0 +1,11 @@
+{
+  "_note": "Kumpaw affiliate (Pak D 2026-12-14). Claude fills products from links Pak D sends; Pak D owns the affiliate accounts and payouts. enabled=false = no affiliate content in any run.",
+  "enabled": false,
+  "programs": {"shopee": "", "tiktok_shop": "", "lazada": ""},
+  "max_affiliate_reels_per_week": 2,
+  "products": [
+    {"id": "contoh-mainan-kucing", "platform": "shopee", "category": "Mainan", "species": "kucing",
+     "name": "CONTOH: tongkat bulu mainan kucing", "why": "Bikin kucing rumahan tetap aktif bermain 10-15 menit sehari.",
+     "url": "", "active": false}
+  ]
+}
