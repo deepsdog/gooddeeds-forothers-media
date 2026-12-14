@@ -21,7 +21,7 @@ Pak D sometimes supplies his own photos/videos (e.g. QODE x iBox Ignite Summit 2
 "Highlight Video QODE X IBOX"). Prepared posts live in qode/posts/scheduled/YYYY-MM-DD/ (Jakarta date):
 - reel.mp4 + reel.txt (+ reel-yt.txt): the MORNING run publishes this instead of rendering a new Reel
   (still only if reels_today is empty): python3 tools/publish.py qode/posts/scheduled/<date>/reel.mp4
-  qode/posts/scheduled/<date>/reel.txt --account qode --no-feed. YouTube Short: use reel-yt.txt as is.
+  qode/posts/scheduled/<date>/reel.txt --account qode --no-feed --audio-id <id>. YouTube Short: use reel-yt.txt as is.
 - panorama-1/2/3.jpg + .txt: the EVENING run publishes these instead of rendering a new panorama, in order
   3, 2, 1, then Threads/LinkedIn as usual with these tiles. Photo panoramas are made with
   qode/tools/make_photo_panorama.py (spec saved as panorama-spec.json).
@@ -43,6 +43,15 @@ Qcard/Qdevices Reel or panorama, prefer these assets:
 Do not reuse the same clip/scene combination as a recent Reel. Never use Drive files that show client
 brands (custom cards for real brands, contracts, purchase orders, price lists).
 
+## Music on EVERY Reel (Pak D 2026-12-14: "kurang ok kalau tidak ada music")
+Never publish a Reel without music (morning Reels, scheduled/draft Reels, early publishes). Pick a track first:
+GET https://graph.facebook.com/v23.0/ig_audio?audio_type=music&user_id=<ig_user_id>[&search_query=elevate|corporate|upbeat]
+(Bearer token of the account; no query = trending). Choose an upbeat, instrumental-friendly track that fits a tech
+brand; no religious, political or explicit titles; prefer a different track than the previous Reel. Proven: "Elevate" by
+Giulio Cercato (audio_id 24357110390657450). Add --audio-id <audio_id> to every Reel publish.py command and report
+the song title + artist. Music cannot be added to an already published Reel by API. If the Audio API errors, do NOT
+publish silently: report the error and ask Pak D (or tell him to add music in the app: open the Reel, ... > Edit).
+
 ## Morning run (am): one Reel, Reels tab only
 Every day, exactly one Reel (Pak D 2026-12-10: never skipped, never doubled). First run
 python3 tools/ig_status.py --account qode: if reels_today is not empty, today's Reel is already live: publish
@@ -51,7 +60,7 @@ Pick a pillar from qode/FACTS.md not used by the last Reel. Spec for qode/tools/
 {"theme","prompt":">","title" (use \n to break, max 2 lines),"subtitle","steps":[{"cmd": short label,
 "desc": one sentence}] x3,"outro" (use \n),"cta":"DM @qode.official"}. No emoji in the spec (they don't
 render). Render to qode/posts/reels/YYYY-MM-DD-<topic>.mp4, check frames with ffmpeg, write the .txt
-caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed
+caption (rules below), commit + push, then: python3 tools/publish.py <mp4> <txt> --account qode --no-feed --audio-id <id>
 
 ## YouTube Shorts (morning run, after the Reel is published)
 The same Reel goes to the Qode YouTube channel (@qodeofficial5477, "Qode Official", since 2026-12-11;

@@ -112,6 +112,6 @@ One Instagram Reel per day on @kumpaw.app, published with --no-feed so it never 
 3. Instagram caption kumpaw/reels/YYYY-MM-DD.txt: rules of step 6 above (40-130 words, casual, 1-4 emoji,
    question or CTA, 5-7 hashtags incl. #Kumpaw and #anabul; no #fyp; no "lihat panorama" wording).
 4. Commit + push to main, then:
-   python3 tools/publish.py kumpaw/tiktok/YYYY-MM-DD.mp4 kumpaw/reels/YYYY-MM-DD.txt --account kumpaw --no-feed
+   python3 tools/publish.py kumpaw/tiktok/YYYY-MM-DD.mp4 kumpaw/reels/YYYY-MM-DD.txt --account kumpaw --no-feed --audio-id <id>  (music on every Reel, Pak D 2026-12-14: pick via GET /v23.0/ig_audio, report title + artist)
 5. Report (section above): Instagram @kumpaw.app, "Reel", topic, WIB time, link. OAuthException 190: report
    once, no retry loop. Do not post to TikTok, Threads or YouTube in this run.
