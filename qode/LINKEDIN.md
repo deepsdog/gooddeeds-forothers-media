@@ -1,8 +1,21 @@
 # Qode LinkedIn (www.linkedin.com/in/qode/)
 
-**PAUSED since 2026-12-11 09:14 WIB (Pak D): no automatic LinkedIn posts until he says to resume.**
-qode/linkedin.json "paused": true; publish_linkedin.py then exits without posting. Only Pak D may lift it.
-Posts already live stay up.
+**Pak D (2026-12-15): post ONLY to the Company Page "Qode Official" (https://www.linkedin.com/company/qode-official/),
+NEVER to his personal profile.** Page posts go through Buffer (connector), channel "Qode Official"
+(service linkedin, type page, channel id 6b207fa8b77058c040c67e0a, Buffer org 6b1ece61b3bb1f8032c74e58).
+tools/publish_linkedin.py posts as Dendy Asmara personally: it stays disabled ("paused": true in qode/linkedin.json)
+and must not be used for publishing. Only Pak D may change that. Old personal posts (10-11 Dec) stay up.
+
+## Daily Page post via Buffer (~19:25 WIB, after the Qode evening panorama)
+1. Skip if qode/posts/linkedin/log.jsonl already has today's Jakarta date.
+2. Take today's Qode material: the 3 panorama tiles qode/posts/panorama/YYYY-MM-DD-*-1/2/3.jpg (or
+   qode/posts/scheduled/YYYY-MM-DD/panorama-1/2/3.jpg). If there is no new panorama, use today's Reel mp4
+   (qode/posts/reels/YYYY-MM-DD-*.mp4). Nothing new: skip and say so.
+3. Write qode/posts/linkedin/YYYY-MM-DD-<topic>.txt (caption rules below), commit + push to main.
+4. Buffer upload_asset with the raw.githubusercontent.com URL of each file (order 1, 2, 3), then create_post
+   on the channel above, mode shareNow, schedulingType automatic. get_post until status "sent" and take
+   externalLink as the permalink. Append {"date","topic","url","via":"buffer-page"} to log.jsonl, commit + push.
+5. Report in Indonesian: LinkedIn, Page Qode Official, type, WIB time, link. A failure: exact error, no retry loop.
 
 Pak D (2026-12-10): Qode already has a LinkedIn profile at https://www.linkedin.com/in/qode/ ; Claude manages it.
 It is a personal-profile URL (/in/), so posts go out as a member post (author urn:li:person:...),

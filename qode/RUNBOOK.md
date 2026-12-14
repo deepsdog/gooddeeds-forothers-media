@@ -96,11 +96,8 @@ time (and only if at least 3 remain); otherwise skip the opening queue.
    or failed, say so in the report with the reason.
 8. If publishing fails (expired or invalid token = OAuthException code 190), do not retry in a loop; report it.
 
-## LinkedIn (evening run only, after the Instagram panorama)
-**PAUSED (Pak D, 2026-12-11 09:14 WIB): do NOT post to LinkedIn until Pak D says to resume.** If
-qode/linkedin.json has "paused": true, skip LinkedIn entirely (do not write a caption, do not call
-publish_linkedin.py) and say "LinkedIn: dijeda atas permintaan Pak D" in one line of the report.
-Never set "paused" to false yourself.
-Follow qode/LINKEDIN.md: one LinkedIn post with today's 3 panorama tiles and a professional caption.
-If QODE_LINKEDIN_TOKEN is missing, skip LinkedIn silently (mention it in one line of the report).
-A LinkedIn failure never blocks or undoes the Instagram part.
+## LinkedIn (NOT part of this run)
+Pak D (2026-12-15): Qode LinkedIn posts go ONLY to the Company Page "Qode Official", never to his personal
+profile. They are published through Buffer by a separate daily task (see qode/LINKEDIN.md), not by this run.
+This run never calls tools/publish_linkedin.py (it posts as Pak D personally and stays disabled: "paused": true
+in qode/linkedin.json). Do not post LinkedIn here; just keep today's tiles and captions committed.
