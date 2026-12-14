@@ -1,0 +1,12 @@
+{
+  "accent": [96, 165, 250],
+  "scenes": [
+    {"image": "scene-01.jpg", "kicker": "Qscale versi web", "headline": "Timbang emas,\nlangsung di browser", "body": "Data timbangan masuk ke sistem web yang sudah Anda pakai.", "seconds": 3.6, "zoom": "in"},
+    {"image": "scene-02.jpg", "kicker": "Langkah 1", "headline": "Izinkan kamera", "body": "Cukup sekali, lewat Chrome, Edge, atau Opera.", "seconds": 3.2, "zoom": "in"},
+    {"image": "scene-03.jpg", "kicker": "Langkah 2", "headline": "Hubungkan\ntimbangan via USB", "body": "Pilih port timbangan, klik Connect.", "seconds": 3.2, "zoom": "out"},
+    {"image": "scene-04.jpg", "kicker": "Langkah 3", "headline": "Berat stabil,\nlangsung tercatat", "body": "Tanpa ketik ulang angka timbangan.", "seconds": 3.4, "zoom": "in"},
+    {"image": "scene-05.jpg", "kicker": "Langkah 4", "headline": "Foto bukti\nikut tersimpan", "body": "Setiap penimbangan punya bukti visual.", "seconds": 3.2, "zoom": "out"},
+    {"image": "scene-06.jpg", "kicker": "Untuk tim IT", "headline": "Cukup beberapa\nbaris JavaScript", "body": "Lengkap dengan dokumentasi dan contoh halaman.", "seconds": 4.0, "zoom": "in"}
+  ],
+  "cta": "DM @qode.official"
+}

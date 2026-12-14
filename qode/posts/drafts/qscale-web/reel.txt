@@ -1,0 +1,13 @@
+Qscale sekarang bisa langsung jalan di browser 💻⚖️
+
+Smart scale buatan Qode untuk pencatatan emas ini terhubung ke sistem web yang sudah dipakai tim Anda:
+• Izinkan kamera sekali (Chrome, Edge, atau Opera)
+• Hubungkan timbangan lewat USB
+• Saat berat stabil, angkanya langsung masuk ke form, tanpa ketik ulang
+• Foto bukti dari kamera ikut tersimpan bersama data berat
+
+Untuk tim IT, integrasinya cukup beberapa baris JavaScript, lengkap dengan dokumentasi dan contoh halaman.
+
+Mau timbangan atau perangkat ukur bisnismu tersambung langsung ke sistem? DM kami 👇
+
+#qode #qscale #smartscale #webapp #iot #integrasi

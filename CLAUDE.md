@@ -84,6 +84,10 @@ Pak D wants weekend feed posts as a multi-slide storytelling carousel with music
 4. "YOUTUBE SKIPPED" = not set up yet: just mention it. Any YouTube error must not block or undo Instagram;
    no retry loops (invalid_grant = token revoked, quotaExceeded = try next day).
 
+## Music on every Reel (Pak D 2026-12-14; all accounts)
+Every Instagram Reel gets music: pick a track via GET /v23.0/ig_audio (see Weekend Daily Reel) and publish with
+--audio-id <id>; report the song title + artist. If the Audio API errors, do not publish silently: report it.
+
 ## Daily Reel (~20:00 WIB, Pak D 2026-12-10; separate scheduled run, Reels tab only)
 On Saturday/Sunday follow "Weekend story carousel" (Weekend Daily Reel) instead of steps 2-3 below.
 One Instagram Reel per day, published with --no-feed so it never enters the grid (the panorama rows stay intact).
@@ -99,7 +103,7 @@ One Instagram Reel per day, published with --no-feed so it never enters the grid
    (exits on text overflow: shorten). LOOK at the -scenes/*.png. Caption .txt per "Captions" below
    (no "lihat profil/panorama" wording).
 3. Commit the json, mp4 and txt (not the -scenes folder) + push to main, then:
-   python3 tools/publish.py posts/reels/YYYY-MM-DD-<topic>.mp4 posts/reels/YYYY-MM-DD-<topic>.txt --no-feed
+   python3 tools/publish.py posts/reels/YYYY-MM-DD-<topic>.mp4 posts/reels/YYYY-MM-DD-<topic>.txt --no-feed --audio-id <id>
 4. Report per "Reporting" (platform Instagram, @gooddeeds_forothers, "Reel", WIB time, link).
    Token errors (OAuthException 190): report once, no retry loop. No YouTube/Threads for the Reel.
 
