@@ -1,0 +1,63 @@
+{
+ "accent": [
+  94,
+  234,
+  212
+ ],
+ "cta": "DM @qode.official",
+ "scenes": [
+  {
+   "image": "scene-01.jpg",
+   "kicker": "Networking night",
+   "headline": "Kenalan baru,\ncalon partner baru.",
+   "body": "Tinggal tukar kontak...",
+   "seconds": 3.2,
+   "zoom": "in"
+  },
+  {
+   "image": "scene-02.jpg",
+   "kicker": "Momen klasik",
+   "headline": "Kartu nama kertas? Habis di dompet.",
+   "seconds": 3.0,
+   "zoom": "out"
+  },
+  {
+   "image": "scene-03.jpg",
+   "kicker": "Qode Card",
+   "headline": "Cukup tap kartunya\nke HP.",
+   "body": "Kartu fisik Qdevices, NFC ready.",
+   "seconds": 3.2,
+   "zoom": "in"
+  },
+  {
+   "image": "scene-04.jpg",
+   "kicker": "Langsung tampil",
+   "headline": "Profil, kontak dan link kamu langsung terbuka.",
+   "body": "Kartu nama digital dengan website sendiri.",
+   "seconds": 3.6,
+   "zoom": "in"
+  },
+  {
+   "image": "scene-05.jpg",
+   "kicker": "Tanpa NFC?",
+   "headline": "Scan QR code-nya. Sama cepatnya.",
+   "seconds": 3.0,
+   "zoom": "out"
+  },
+  {
+   "image": "scene-06.jpg",
+   "kicker": "Dashboard",
+   "headline": "Ganti jabatan atau nomor? Edit kapan saja.",
+   "body": "Isi kartu diubah dari Dashboard atau App, kartunya tetap sama.",
+   "seconds": 3.8,
+   "zoom": "in"
+  },
+  {
+   "image": "scene-07.jpg",
+   "kicker": "Qode Card",
+   "headline": "Kenalan cukup\nsekali tap.",
+   "seconds": 3.6,
+   "zoom": "in"
+  }
+ ]
+}
