@@ -1,0 +1,9 @@
+Presisi dalam satu enclosure. 🔧
+
+Qscale bukan timbangan yang dibeli lalu dipasang begitu saja. Timbangan presisinya dirakit dalam rangka aluminium kustom dengan penutup akrilik, dilengkapi kamera di atas timbangan dan RFID scanner. Semua komponen bekerja sebagai satu perangkat.
+
+Ini bagian kedua dari cerita "Qscale, dari dekat". Lihat panorama lengkapnya di profil @qode.official.
+
+Menurutmu, bagian mana yang paling penting dari sebuah alat ukur: presisi, kamera, atau identifikasi? Tulis di komentar, atau DM kami untuk ngobrol soal custom hardware.
+
+#qode #qscale #customhardware #iot #engineering #smartdevice

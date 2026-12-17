@@ -1,0 +1,8 @@
+Smart scale buatan Qode, dari dekat.
+
+Qscale dibuat untuk pencatatan emas:
+1. Timbangan presisi dalam rangka aluminium kustom.
+2. Kamera di atas timbangan dan RFID scanner.
+3. Software kustom server-client yang merekam setiap penimbangan.
+
+Hardware dan software dari satu tim. Proses apa di bisnismu yang masih dicatat manual? #qode
