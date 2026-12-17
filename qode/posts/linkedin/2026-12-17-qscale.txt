@@ -1,0 +1,13 @@
+Dalam pencatatan emas, angka di timbangan baru setengah cerita. Setengahnya lagi adalah memastikan setiap hasil tercatat rapi dan bisa ditelusuri.
+
+Qscale adalah smart scale buatan Qode untuk pencatatan emas, yang menggabungkan hardware dan software dalam satu solusi:
+
+1. Timbangan presisi dirakit dalam rangka aluminium kustom dengan penutup akrilik.
+2. Kamera di atas timbangan dan RFID scanner bekerja sebagai satu perangkat.
+3. Software kustom server-client merekam setiap penimbangan, sehingga catatan rapi dan dapat diaudit.
+
+Proyeknya lengkap, mulai dari testing, fine tuning, user acceptance, hingga serah terima dan transfer teknologi.
+
+Diskusikan kebutuhan bisnis Anda dengan tim Qode: kirim pesan ke kami.
+
+#Qode #Qscale #SmartScale #DigitalTransformation #IoT
