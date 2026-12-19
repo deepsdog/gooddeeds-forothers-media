@@ -59,7 +59,7 @@ h1{font-family:D;font-weight:700;font-size:74px;line-height:1.08}
 .cover h1{font-size:96px;line-height:1.02;margin-top:20px}
 .cover .txt{margin-top:110px}
 .fact .txt{background:rgba(255,255,255,.72);border-radius:36px;padding:50px 56px;margin-top:70px;color:#222}
-.fact .kick{background:${acc};color:#fff}
+.fact .kick{background:${kp ? kst.accent : acc};color:#fff}
 .end h1{font-size:80px}
 .foot{position:absolute;left:110px;right:110px;bottom:70px;display:flex;justify-content:space-between;align-items:center}
 .prog{display:flex;gap:12px}.prog i{width:16px;height:16px;border-radius:9px;background:${ink};opacity:.25}.prog i.on{opacity:.9;width:44px}
