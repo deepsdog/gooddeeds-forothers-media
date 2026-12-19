@@ -1,0 +1,5 @@
+{"theme":"violet","prompt":">","title":"Kartu hilang?\nData tetap aman","subtitle":"Lost mode di Qdevices dari Qode","steps":[
+{"cmd":"Buka Dashboard","desc":"Masuk ke QODE Dashboard atau App dari mana saja."},
+{"cmd":"Aktifkan lost mode","desc":"Hapus data dari jauh atau kunci kartu dengan lost mode."},
+{"cmd":"Kembali dengan aman","desc":"Kartu bisa dikembalikan tanpa datamu ikut terbuka."}],
+"outro":"Kartunya bisa hilang,\nkendalinya tidak.","cta":"DM @qode.official"}
