@@ -1,0 +1,9 @@
+Selamat tahun baru 2027! 🎉
+
+git checkout -b 2027
+
+Tidak perlu sepuluh resolusi. Pilih satu hal di bisnismu yang mau dibereskan tahun ini, lalu kerjakan sampai jalan.
+
+Satu hal itu apa buat kamu?
+
+#qode
